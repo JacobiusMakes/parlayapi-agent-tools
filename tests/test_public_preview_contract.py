@@ -55,6 +55,7 @@ def test_missing_or_unusable_array_is_an_error(monkeypatch, method, field, malfo
 def test_tool_descriptions_scope_book_and_ev_coverage():
     text = "\n".join(s.description + json.dumps(s.parameters) for s in TOOL_SPECS).lower()
     assert "pinnacle" not in text
+    assert all(len(s.description.encode("utf-8")) <= 1024 for s in TOOL_SPECS)
     odds = next(s for s in TOOL_SPECS if s.name == "parlayapi_get_odds")
     assert "catalogue" in odds.description.lower()
     assert "fixture" in odds.description.lower()

@@ -316,27 +316,18 @@ credits are needed for this call.
     ToolSpec(
         name="parlayapi_get_odds",
         description="""
-Request the available bookmaker prices for one sport. The full catalogue
-covers 30+ sportsbooks. Coverage for a fixture depends on its market, filters
-and the account plan. Read the returned bookmaker, selection, price and
-market update time before quoting an observation. A scheduled start time
-does not establish when a market was updated.
+Read bookmaker odds for one sport. The catalogue covers 30+ sportsbooks.
+Which prices return depends on the fixture, market, filters and plan.
+Report the returned book, selection, price and market update time when
+available. The scheduled start is a different clock.
 
-Markets include h2h (moneyline), spreads and totals. Region and bookmaker
-filters narrow the request. A requested source can be absent.
+Request h2h (moneyline), spreads or totals. Select only the regions and
+markets you need. For a standard odds request the charge scales with the
+number of markets times the number of regions.
 
-Costs credits: number of markets multiplied by number of regions, so
-markets='h2h' with regions='us' is the cheapest call and
-markets='h2h,spreads,totals' with regions='us,eu' costs six times as much.
-Ask for only what the question needs.
-
-Requires an API key in the PARLAY_API_KEY environment variable. If the call
-reports a missing or invalid key, tell the user a free key with 1,000
-credits per month and no card is at https://parlay-api.com/signup rather
-than retrying.
-
-Pregame only by default. Set include_live true to also get games already in
-progress.
+Requires the user's PARLAY_API_KEY. On a missing key, stop and offer
+https://parlay-api.com/signup for a free key with 1,000 credits a month
+and no card. Check the reason on other access errors before retrying.
 """,
         parameters={
             "type": "object",
