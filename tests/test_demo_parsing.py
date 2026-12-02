@@ -159,6 +159,22 @@ class TestErrorParsing:
 
 
 class TestFormatForLLM:
+    @pytest.mark.parametrize("clock", ["2026-11-30T18:01:02Z", None])
+    def test_summary_identifies_the_reported_market_clock(self, clock):
+        payload = [{
+            "home_team": "North", "away_team": "South", "commence_time": "2026-12-01T19:00:00Z",
+            "bookmakers": [{
+                "key": "example",
+                "markets": [{
+                    "key": "h2h", "last_update": clock,
+                    "outcomes": [{"name": "North", "price": -110}],
+                }],
+            }],
+        }]
+        text = format_events_for_llm(events_from_payload(payload))
+        assert "example: North -110" in text
+        assert f"market update: {clock or 'unavailable'}" in text
+
     def test_renders_matchups_and_prices(self, try_mlb_odds):
         demo = DemoOdds.from_dict(try_mlb_odds)
         text = format_events_for_llm(demo.events, "h2h")

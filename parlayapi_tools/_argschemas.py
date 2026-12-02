@@ -66,7 +66,7 @@ class GetOddsArgs(BaseModel):
         default="us",
         description=(
             "Comma separated bookmaker regions: us, us2, uk, eu, au, ca, fr, mx, "
-            "latam, br, asia. Use eu to include Pinnacle. Each extra region "
+            "latam, br, asia. Coverage varies by fixture. Each extra region "
             "multiplies the credit cost."
         ),
     )
@@ -85,7 +85,7 @@ class GetOddsArgs(BaseModel):
     bookmakers: str | None = Field(
         default=None,
         description=(
-            "Optional comma separated book keys such as 'pinnacle,draftkings'. "
+            "Optional comma separated book keys such as 'draftkings,fanduel'. "
             "Overrides regions when set."
         ),
     )
@@ -133,8 +133,8 @@ class ClosingOddsArgs(BaseModel):
     bookmakers: str | None = Field(
         default=None,
         description=(
-            "Optional comma separated book keys. Game line queries default to "
-            "pinnacle, the usual sharp reference."
+            "Optional comma separated bookmaker keys. Check which sources "
+            "returned closing observations for the selected market."
         ),
     )
     season: str | None = Field(
