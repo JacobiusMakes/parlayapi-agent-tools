@@ -11,6 +11,8 @@ Start with a public moneyline sample for one sport. Three tools run without an A
 The keyed tools request odds, compare returned prices and read historical closing odds.
 Bookmaker coverage depends on the fixture, market, filters and account plan.
 
+[Run the tool-call notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-agent-tools/blob/main/examples/inspect_a_tool_call.ipynb) or [read it on GitHub](examples/inspect_a_tool_call.ipynb). Replay a priced board, an empty board and a malformed reply before you connect a model. The final cell can make one public request.
+
 ```python
 from parlayapi_tools.langchain import get_parlayapi_tools
 
