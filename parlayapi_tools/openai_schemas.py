@@ -316,27 +316,18 @@ credits are needed for this call.
     ToolSpec(
         name="parlayapi_get_odds",
         description="""
-Get current bookmaker odds for upcoming games in one sport, across 30+
-sportsbooks. This is the workhorse tool: use it for "what are the odds on
-X", "who is favored", "what line is book Y offering", and for any question
-that needs live prices.
+Read bookmaker odds for one sport. The catalogue covers 30+ sportsbooks.
+Which prices return depends on the fixture, market, filters and plan.
+Report the returned book, selection, price and market update time when
+available. The scheduled start is a different clock.
 
-Returns one entry per game with each book's prices for the markets you
-asked for. Markets: h2h (moneyline), spreads, totals. Regions: us, us2, uk,
-eu, au, ca and others; use eu to include Pinnacle and European books.
+Request h2h (moneyline), spreads or totals. Select only the regions and
+markets you need. For a standard odds request the charge scales with the
+number of markets times the number of regions.
 
-Costs credits: number of markets multiplied by number of regions, so
-markets='h2h' with regions='us' is the cheapest call and
-markets='h2h,spreads,totals' with regions='us,eu' costs six times as much.
-Ask for only what the question needs.
-
-Requires an API key in the PARLAY_API_KEY environment variable. If the call
-reports a missing or invalid key, tell the user a free key with 1,000
-credits per month and no card is at https://parlay-api.com/signup rather
-than retrying.
-
-Pregame only by default. Set include_live true to also get games already in
-progress.
+Requires the user's PARLAY_API_KEY. On a missing key, stop and offer
+https://parlay-api.com/signup for a free key with 1,000 credits a month
+and no card. Check the reason on other access errors before retrying.
 """,
         parameters={
             "type": "object",
@@ -373,7 +364,7 @@ progress.
                     "type": "string",
                     "description": (
                         "Optional comma separated bookmaker keys, for example "
-                        "'pinnacle,draftkings'. Overrides regions when set."
+                        "'draftkings,fanduel'. Overrides regions when set."
                     ),
                 },
                 "date": {
@@ -480,8 +471,8 @@ Requires an API key. Returns the API response as sent.
                 "bookmakers": {
                     "type": "string",
                     "description": (
-                        "Optional comma separated book keys. Game line queries "
-                        "default to pinnacle, which is the usual sharp reference."
+                        "Optional comma separated bookmaker keys. Verify the returned "
+                        "source and closing observation for the selected market."
                     ),
                 },
                 "season": {
@@ -516,9 +507,9 @@ Requires an API key. Returns the API response as sent.
     ToolSpec(
         name="parlayapi_demo_odds",
         description=f"""
-Free keyless sample of live moneyline odds. Needs no API key at all, which
-makes it the right tool when no key is configured and you still want to
-show real data instead of apologising.
+Request a public moneyline sample with no API key. The board may be empty.
+Read the market update time when available and identify the returned book
+and outcome when reporting a price.
 
 Deliberately limited by the API: moneyline only, the first 5 games only,
 and 60 requests per hour per IP address. Sports supported: {_DEMO_LIST}.
@@ -545,17 +536,13 @@ https://parlay-api.com/signup.
     ToolSpec(
         name="parlayapi_demo_positive_ev",
         description=f"""
-Free keyless sample of positive expected value moneyline bets. Needs no API
-key. The API devigs Pinnacle's two sided price into a no vig fair
-probability, then reports every other book whose offered price implies a
-lower probability than that fair number; the gap is the edge.
+Read the public moneyline EV sample with no API key. A successful response
+can contain an empty opportunities array. Report only the returned records.
+Use the method or reference source only when the response supplies it.
 
-Deliberately limited by the API: moneyline only, top 5 opportunities by
-edge, 60 requests per hour per IP. Sports supported: {_DEMO_LIST}.
-
-An edge computed this way is an estimate against one sharp reference book,
-not a guarantee. Present it as such, and never present any result from
-these tools as betting advice.
+The sample is capped at five opportunities and 60 requests per hour per IP.
+Sports supported: {_DEMO_LIST}. Any reported edge is an estimate, not a guarantee.
+Never present any result from these tools as betting advice.
 """,
         parameters={
             "type": "object",

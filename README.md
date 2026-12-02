@@ -7,10 +7,9 @@
 Ready made [ParlayAPI](https://parlay-api.com) sports odds tools for LangChain, LlamaIndex, and
 plain OpenAI or Anthropic function calling.
 
-Live bookmaker odds across 30+ sportsbooks, cross book line comparison, and historical closing
-lines, wrapped as agent tools with descriptions written for a model to read. Three of the six
-tools need no API key at all, and two of those return real odds, so an agent can quote live
-prices before anyone signs up for anything.
+Start with a public moneyline sample for one sport. Three tools run without an API key.
+The keyed tools request odds, compare returned prices and read historical closing odds.
+Bookmaker coverage depends on the fixture, market, filters and account plan.
 
 ```python
 from parlayapi_tools.langchain import get_parlayapi_tools
@@ -29,34 +28,25 @@ pip install "parlayapi-agent-tools[langchain] @ git+https://github.com/JacobiusM
 Swap `[langchain]` for `[llamaindex]`, or drop the extra entirely for the client and the raw JSON
 schemas on their own.
 
-Once it is published, the usual form works:
-
-```bash
-pip install parlayapi-agent-tools[langchain]     # LangChain adapter
-pip install parlayapi-agent-tools[llamaindex]    # LlamaIndex adapter
-pip install parlayapi-agent-tools                # client and raw JSON schemas only
-```
-
 The core client is standard library only. Framework imports are guarded, so having just one
 framework installed is fine, and having none installed still gives you `ParlayAPIClient` and the
 raw function calling schemas.
 
 Want a running example before wiring anything yourself?
 [parlayapi-betting-agent-starter](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter)
-installs this package, pulls live odds keyless, and prints no-vig fair lines with one command, or
-one click in Colab or Codespaces.
+includes a fictional offline example. Select a public demo separately to inspect an actual response.
 
-## 60 second quickstart
+## Framework examples
+
+Configure your model provider separately. For the three keyed tools, supply your ParlayAPI key
+through the local environment or a server-side secret store.
 
 ### LangChain
 
 ```python
-import os
 from langchain_openai import ChatOpenAI
 from langgraph.prebuilt import create_react_agent
 from parlayapi_tools.langchain import get_parlayapi_tools
-
-os.environ["PARLAY_API_KEY"] = "your-key"      # https://parlay-api.com/signup
 
 agent = create_react_agent(
     ChatOpenAI(model="gpt-4o-mini"),
@@ -72,12 +62,9 @@ print(result["messages"][-1].content)
 ### LlamaIndex
 
 ```python
-import os
 from llama_index.llms.openai import OpenAI
 from llama_index.core.agent.workflow import FunctionAgent
 from parlayapi_tools.llamaindex import get_parlayapi_tools
-
-os.environ["PARLAY_API_KEY"] = "your-key"
 
 agent = FunctionAgent(
     tools=get_parlayapi_tools(),
@@ -130,24 +117,23 @@ takes the agent loop down with it.
 
 ## Keyless demo, nothing to sign up for
 
-Three tools need no API key: `parlayapi_list_sports` plus the two demo tools below. Use the demo
-tools in examples, in READMEs, and as a fallback when a user has not configured a key yet.
+Run one tool directly to see what the agent receives. This example needs neither a model-provider
+credential nor a ParlayAPI key.
 
 ```python
-from parlayapi_tools import ParlayAPIClient, format_events_for_llm
+from parlayapi_tools.openai_schemas import dispatch
 
-demo = ParlayAPIClient().demo_odds("americanfootball_nfl")
-print(demo.demo_remaining_hour, "demo requests left this hour")
-print(format_events_for_llm(demo.events, "h2h"))
+result = dispatch("parlayapi_demo_odds", {"sport_key": "basketball_nba"})
+if result["ok"]:
+    print(result["events_returned"], "events returned")
+    print(result["summary"])
+else:
+    print(result)
 ```
 
-```
-41 demo requests left this hour
-New England Patriots at Seattle Seahawks (starts 2026-09-10T00:15:00Z)
-  FanDuel: Seattle Seahawks -196, New England Patriots 164
-  Pinnacle: Seattle Seahawks -191, New England Patriots 166
-  ...
-```
+A successful empty board reports zero events. A failed response returns an error. For a priced
+market, read the bookmaker and selection together with its reported market update time. The event
+start and the time you ran the tool describe different things.
 
 The keyless demo is capped by the API at moneyline only, the first 5 games, and 60 requests per
 hour per IP, across these six sports: `americanfootball_nfl`, `baseball_mlb`, `basketball_nba`,
@@ -172,7 +158,7 @@ parameter it does not list.
 
 ## Getting a key
 
-Free tier: 1,000 credits per month, no card. [parlay-api.com/signup](https://parlay-api.com/signup)
+When the sample matches your use case, [create a free account for keyed requests](https://parlay-api.com/signup?utm_source=github&utm_medium=readme&utm_campaign=agent_tools_preview&utm_content=first_request). The free plan includes 1,000 credits per month and requires no card. Check [current route costs](https://parlay-api.com/v1/meta/credit-costs) before starting a loop.
 
 Set it as `PARLAY_API_KEY`, or pass `api_key=` to `get_parlayapi_tools()` or `ParlayAPIClient()`.
 It travels in the `X-API-Key` header and is never put in a query string.

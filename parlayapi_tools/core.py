@@ -517,7 +517,7 @@ class ParlayAPIClient:
             url = f"{url}?{urllib.parse.urlencode(query)}"
 
         headers = {"Accept": "application/json", "User-Agent": self.user_agent}
-        if self.api_key:
+        if needs_key and self.api_key:
             headers["X-API-Key"] = self.api_key
 
         request = urllib.request.Request(url, headers=headers, method="GET")
@@ -571,10 +571,10 @@ class ParlayAPIClient:
         5 events. Sport must be one of DEMO_SPORTS.
         """
         payload = self._request(f"/v1/try/{_seg(sport_key)}/odds", needs_key=False)
-        if not isinstance(payload, Mapping):
+        if not isinstance(payload, Mapping) or not isinstance(payload.get("events"), list):
             raise ParlayAPIError(
                 "Unexpected demo odds payload: expected a JSON object with an "
-                "'events' key.",
+                "'events' array.",
                 raw=payload,
             )
         return DemoOdds.from_dict(payload)
@@ -586,10 +586,10 @@ class ParlayAPIClient:
         5 opportunities by edge percent.
         """
         payload = self._request(f"/v1/try/{_seg(sport_key)}/ev", needs_key=False)
-        if not isinstance(payload, Mapping):
+        if not isinstance(payload, Mapping) or not isinstance(payload.get("opportunities"), list):
             raise ParlayAPIError(
                 "Unexpected demo EV payload: expected a JSON object with an "
-                "'opportunities' key.",
+                "'opportunities' array.",
                 raw=payload,
             )
         return DemoPositiveEV.from_dict(payload)
@@ -770,7 +770,8 @@ def format_events_for_llm(events: Iterable[Event], market_key: str = "h2h") -> s
             )
             if prices:
                 any_price = True
-                lines.append(f"  {book.title or book.key}: {prices}")
+                updated = market.last_update or "unavailable"
+                lines.append(f"  {book.title or book.key}: {prices} (market update: {updated})")
         if not any_price:
             lines.append(f"  no {market_key} prices returned")
     if not lines:

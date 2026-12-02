@@ -51,16 +51,22 @@ def main() -> int:
         print(f"EV demo unavailable: {exc}")
         return 0
 
-    print(f"== top +EV vs {ev.sharp_anchor} ==")
+    print(f"== EV sample ({len(ev.opportunities)} returned) ==")
+    if ev.sharp_anchor:
+        print(f"Reported reference source: {ev.sharp_anchor}")
     for opp in ev.opportunities:
+        if not opp.side or not opp.book or opp.price is None or opp.edge_pct is None:
+            print("A returned record lacks a side, bookmaker, price or estimated edge.")
+            continue
         print(
             f"  {opp.side} at {opp.book}: {opp.price:+.0f}, "
-            f"edge {opp.edge_pct:.2f}%"
+            f"estimated edge {opp.edge_pct:.2f}%"
         )
 
     print()
-    print(f"{demo.demo_remaining_hour} demo requests left this hour.")
-    print("Full access, free tier 1,000 credits/month, no card:")
+    if ev.demo_remaining_hour is not None:
+        print(f"{ev.demo_remaining_hour} demo requests left at the second response.")
+    print("Free account: 1,000 credits/month, no card:")
     print("  https://parlay-api.com/signup")
     return 0
 
