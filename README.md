@@ -21,14 +21,22 @@ tools = get_parlayapi_tools()   # reads PARLAY_API_KEY from the environment
 
 ## Install
 
-**Not on PyPI yet.** Install from source until it is published:
+Install the versioned Python 3.10+ wheel from GitHub Releases. The core client and the raw tool definitions use the standard library. Try this inside your project's virtual environment:
 
 ```bash
-pip install "parlayapi-agent-tools[langchain] @ git+https://github.com/JacobiusMakes/parlayapi-agent-tools"
+python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl
+python -c "from parlayapi_tools.openai_schemas import OPENAI_TOOLS; print([tool['function']['name'] for tool in OPENAI_TOOLS])"
 ```
 
-Swap `[langchain]` for `[llamaindex]`, or drop the extra entirely for the client and the raw JSON
-schemas on their own.
+The second command lists the six registered tools locally. To inspect their arguments without installing Python, download the [OpenAI Chat Completions tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/openai-chat-tools.json) or the [Anthropic tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/anthropic-tools.json). These JSON files describe the tools. Your application handles execution and returns results to the model.
+
+For the LangChain adapter, install the wheel with its optional dependencies:
+
+```sh
+python -m pip install "parlayapi-agent-tools[langchain] @ https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl"
+```
+
+Use `[llamaindex]` for the LlamaIndex adapter. For a source install, clone this repository and run `python -m pip install .` from the checkout.
 
 The core client is standard library only. Framework imports are guarded, so having just one
 framework installed is fine, and having none installed still gives you `ParlayAPIClient` and the

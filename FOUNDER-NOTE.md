@@ -10,7 +10,7 @@ PyPI API token.
 
 ```bash
 python -m pip install --upgrade build twine
-python -m build                  # writes dist/parlayapi_agent_tools-0.1.0*
+python -m build                  # builds the version in pyproject.toml
 python -m twine check dist/*
 python -m twine upload dist/*    # needs PYPI_TOKEN
 ```
@@ -18,9 +18,7 @@ python -m twine upload dist/*    # needs PYPI_TOKEN
 Before uploading, confirm the name `parlayapi-agent-tools` is free on PyPI. It matches
 the naming of the existing `parlayapi-mcp` package, so it should be.
 
-After the first upload, edit the Install section of README.md: delete the "Not on PyPI yet"
-paragraph and its `git+https` block, and delete the "Once it is published" line so the plain
-`pip install` block stands on its own.
+After the first PyPI upload, verify the public wheel in a clean environment before adding a registry install example to the README. GitHub Releases also distributes the versioned wheel.
 
 Consider adding a `pypi-publish` GitHub Action wired to a Trusted Publisher so future
 tags publish without a long lived token in the repo.
