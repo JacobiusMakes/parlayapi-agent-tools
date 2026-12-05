@@ -85,25 +85,31 @@ def compare(earlier, later):
             raise ValueError("Event teams disagree between files")
     shared = before.keys() & after.keys()
     changes = []
+    even_money = []
     for key in sorted(shared):
-        if before[key]["price"] != after[key]["price"]:
-            game, book, side = key
-            changes.append(
-                {
-                    "event_id": game,
-                    "book": book,
-                    "market": "h2h",
-                    "team": side,
-                    "earlier": before[key],
-                    "later": after[key],
-                }
-            )
+        old_price, new_price = before[key]["price"], after[key]["price"]
+        if old_price == new_price:
+            continue
+        game, book, side = key
+        row = {
+            "event_id": game,
+            "book": book,
+            "market": "h2h",
+            "team": side,
+            "earlier": before[key],
+            "later": after[key],
+        }
+        if {old_price, new_price} == {-100, 100}:
+            even_money.append(row)
+        else:
+            changes.append(row)
     return {
         "matched_prices": len(shared),
         "unchanged_prices": len(shared) - len(changes),
         "earlier_only_prices": len(before.keys() - after.keys()),
         "later_only_prices": len(after.keys() - before.keys()),
         "price_changes": changes,
+        "even_money_notation_changes": even_money,
     }
 
 

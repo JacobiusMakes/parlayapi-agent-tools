@@ -86,3 +86,18 @@ def test_invalid_or_unmatched_identity_is_not_a_result(tmp_path, fault):
         b = {"error": "rate_limited"}
     out = run(tmp_path, a, b)
     assert out.returncode != 0 and not out.stdout and out.stderr
+
+
+@pytest.mark.parametrize(("old", "new"), [(100, -100), (-100, 100)])
+def test_equal_even_money_payouts_are_separate_from_price_moves(tmp_path, old, new):
+    a = board("earlier")
+    b = board("earlier")
+    for doc, value in ((a, old), (b, new)):
+        doc["events"][0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"] = value
+    b["events"][0]["bookmakers"][0]["markets"][0]["outcomes"][1]["price"] = 100
+    report = json.loads(run(tmp_path, a, b).stdout)
+    assert report["matched_prices"] == 2 and report["unchanged_prices"] == 1
+    (move,) = report["price_changes"]
+    assert (move["team"], move["earlier"]["price"], move["later"]["price"]) == ("Owls", -110, 100)
+    (sign,) = report["even_money_notation_changes"]
+    assert (sign["team"], sign["earlier"]["price"], sign["later"]["price"]) == ("Comets", old, new)
