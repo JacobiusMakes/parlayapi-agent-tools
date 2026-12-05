@@ -27,6 +27,8 @@ Did the price move, or did the book just refresh its timestamp? Install the proj
 npx skills add JacobiusMakes/parlayapi-agent-tools --skill nba-quote-changes --agent codex
 ```
 
+Using the Claude web app? [Download the skill ZIP](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/nba-quote-changes-v1.0.1/nba-quote-changes.zip) and upload it under **Customize → Skills** if your workspace allows custom skills. The ZIP includes the fictional example. [Claude upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
 Try this prompt: “Use the nba-quote-changes skill with its two fictional snapshots. Which team moved at North? What can you tell me about South?” North's price on the Comets moves from −110 to +105. South appears only in the second file, so its earlier price is unknown.
 
 The [skill and two snapshots](skills/nba-quote-changes) also run locally with Python 3.10 or newer. For your own comparison, save JSON from the [public NBA endpoint](https://parlay-api.com/v1/try/basketball_nba/odds) at two times of your choice. Keep the capture order. Each response contains up to five events. To see the current sample before saving anything, [open the NBA preview](https://parlay-api.com/try?utm_source=github&utm_medium=agent_skill&utm_campaign=nba_quote_changes).
