@@ -1,0 +1,34 @@
+{
+  "sport_key": "basketball_nba",
+  "events_returned": 1,
+  "events": [
+    {
+      "id": "fictional-owls-comets",
+      "sport_key": "basketball_nba",
+      "home_team": "Comets",
+      "away_team": "Owls",
+      "bookmakers": [
+        {
+          "key": "north",
+          "last_update": "2026-12-04T23:00:00Z",
+          "markets": [
+            {
+              "key": "h2h",
+              "last_update": "2026-12-04T23:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Comets",
+                  "price": -110
+                },
+                {
+                  "name": "Owls",
+                  "price": -110
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

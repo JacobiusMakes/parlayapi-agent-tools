@@ -1,0 +1,54 @@
+{
+  "sport_key": "basketball_nba",
+  "events_returned": 1,
+  "events": [
+    {
+      "id": "fictional-owls-comets",
+      "sport_key": "basketball_nba",
+      "home_team": "Comets",
+      "away_team": "Owls",
+      "bookmakers": [
+        {
+          "key": "south",
+          "last_update": null,
+          "markets": [
+            {
+              "key": "h2h",
+              "last_update": null,
+              "outcomes": [
+                {
+                  "name": "Comets",
+                  "price": 102
+                },
+                {
+                  "name": "Owls",
+                  "price": -120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "north",
+          "last_update": "2026-12-04T23:00:15Z",
+          "markets": [
+            {
+              "key": "h2h",
+              "last_update": "2026-12-04T23:00:12Z",
+              "outcomes": [
+                {
+                  "name": "Owls",
+                  "price": -110
+                },
+                {
+                  "name": "Comets",
+                  "price": 105
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
