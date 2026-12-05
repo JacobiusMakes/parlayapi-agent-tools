@@ -19,6 +19,20 @@ from parlayapi_tools.langchain import get_parlayapi_tools
 tools = get_parlayapi_tools()   # reads PARLAY_API_KEY from the environment
 ```
 
+## Compare two NBA boards with a coding assistant
+
+Did the price move, or did the book just refresh its timestamp? Install the project skill from a terminal in the project where you want to use it. This example selects Codex. For Claude Code, use `--agent claude-code`.
+
+```sh
+npx skills add JacobiusMakes/parlayapi-agent-tools --skill nba-quote-changes --agent codex
+```
+
+Try this prompt: “Use the nba-quote-changes skill with its two fictional snapshots. Which team moved at North? What can you tell me about South?” North's price on the Comets moves from −110 to +105. South appears only in the second file, so its earlier price is unknown.
+
+The [skill and two snapshots](skills/nba-quote-changes) also run locally with Python 3.10 or newer. For your own comparison, save JSON from the [public NBA endpoint](https://parlay-api.com/v1/try/basketball_nba/odds) at two times of your choice. Keep the capture order. Each response contains up to five events. To see the current sample before saving anything, [open the NBA preview](https://parlay-api.com/try?utm_source=github&utm_medium=agent_skill&utm_campaign=nba_quote_changes).
+
+For a worked example with dated observations, [compare the two Atlanta moneyline quotes](https://jacobiusmakes.github.io/parlayapi-sheets/hawks-moneyline/). The market and the book each report their own clock.
+
 ## Install
 
 Install the versioned Python 3.10+ wheel from GitHub Releases. The core client and the raw tool definitions use the standard library. Try this inside your project's virtual environment:
