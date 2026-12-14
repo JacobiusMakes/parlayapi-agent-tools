@@ -1,0 +1,14 @@
+{
+  "name": "parlayapi",
+  "description": "Sports odds checks for developers, maintained by ParlayAPI.",
+  "owner": {
+    "name": "ParlayAPI"
+  },
+  "plugins": [
+    {
+      "name": "odds-check",
+      "source": "./plugins/odds-check",
+      "description": "Check which games have two-sided moneylines at two sportsbooks in a ParlayAPI sample. Use a saved file or make one public request without a key."
+    }
+  ]
+}

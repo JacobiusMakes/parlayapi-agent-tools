@@ -1,0 +1,17 @@
+{
+  "name": "parlayapi",
+  "plugins": [
+    {
+      "name": "odds-check",
+      "source": {
+        "source": "local",
+        "path": "./plugins/odds-check"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data"
+    }
+  ]
+}
