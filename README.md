@@ -19,6 +19,10 @@ from parlayapi_tools.langchain import get_parlayapi_tools
 tools = get_parlayapi_tools()   # reads PARLAY_API_KEY from the environment
 ```
 
+## Does the same game have prices at both sportsbooks?
+
+[Install Odds Check for Codex or Claude Code](plugins/odds-check) or run the example with Python alone. Check DraftKings and FanDuel on an NBA, NFL, NHL or MLB preview. In the fictional example, three games yield one complete comparison. One game is missing a book and another is missing a team price. No account required.
+
 ## Compare two NBA boards with a coding assistant
 
 Did the price move, or did the book just refresh its timestamp? Install the project skill from a terminal in the project where you want to use it. This example selects Codex. For Claude Code, use `--agent claude-code`.
