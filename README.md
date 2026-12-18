@@ -19,6 +19,8 @@ from parlayapi_tools.langchain import get_parlayapi_tools
 tools = get_parlayapi_tools()   # reads PARLAY_API_KEY from the environment
 ```
 
+**“Can you include the spread too?”** That one extra market can double the credits per call. [Check a proposed tool call before it runs](#how-many-credits-would-this-tool-call-use) with Python alone.
+
 ## Does the same game have prices at both sportsbooks?
 
 [Install Odds Check for Codex or Claude Code](plugins/odds-check) or run the example with Python alone. Check DraftKings and FanDuel on an NBA, NFL, NHL or MLB preview. In the fictional example, three games yield one complete comparison. One game is missing a book and another is missing a team price. No account required.
@@ -185,6 +187,26 @@ Every path, query parameter and credit cost above was read from
 `/v1/meta/credit-costs` on 2026-09-01. A trimmed copy of that document ships in
 `tests/fixtures/openapi_subset.json`, and the test suite fails if this client ever sends a
 parameter it does not list.
+
+## How many credits would this tool call use?
+
+An NBA assistant checks prices every 15 minutes for six hours a day. Over 30 days that is 720 checks. The user asks for point spreads alongside the moneyline. The number of checks stays the same.
+
+| Requested markets | Regions | Credits per check | Credits for 720 checks | Checks within 1,000 credits |
+| --- | --- | ---: | ---: | ---: |
+| Moneyline | US | 1 | 720 | 1,000 |
+| Moneyline and spreads | US | 2 | 1,440 | 500 |
+| Moneyline and spreads | US and UK | 4 | 2,880 | 250 |
+
+Run the [local estimate](examples/tool_budget.py) from the repository root with Python 3.10 or newer. It reads no keys and makes no API or model calls.
+
+```sh
+python3 examples/tool_budget.py
+```
+
+Edit `proposed` to try your own `parlayapi_get_odds` arguments. The example takes one NBA, NFL or NHL sport key, with distinct markets from `h2h,spreads,totals` and regions from `us,uk,eu`. It counts one standard pregame request per check and rejects other filters. Count extra calls and retries separately. Check [current credit rules](https://parlay-api.com/pricing) and confirm coverage before choosing a plan. The estimate cannot enforce a spending limit.
+
+[Try the NBA moneyline setup for free](https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%26interval%3D15%26hours%3D6%26days%3D30%26live%3D0%23project&utm_source=github&utm_medium=readme&utm_campaign=agent_tools_preview&utm_content=moneyline_schedule) to test the first row. For moneylines and spreads in the US, checking every 60 minutes would use 360 credits. To keep the 15-minute interval, [choose Starter monthly](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github&utm_medium=readme&utm_campaign=agent_tools_preview&utm_content=spread_monthly_starter). The monthly link selects the plan only. Set the schedule in your own application.
 
 ## Getting a key
 
