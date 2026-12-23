@@ -7,6 +7,8 @@
 Ready made [ParlayAPI](https://parlay-api.com) sports odds tools for LangChain, LlamaIndex, and
 plain OpenAI or Anthropic function calling.
 
+Free 1,000 credits a month, no card. Starter is $5 a month for 20,000 credits ([all plans](https://parlay-api.com/pricing)). For Claude Code, the hosted [MCP server](https://github.com/JacobiusMakes/parlay-api-mcp#claude-code) is one command.
+
 Start with a public moneyline sample for one sport. Three tools run without an API key.
 The keyed tools request odds, compare returned prices and read historical closing odds.
 Bookmaker coverage depends on the fixture, market, filters and account plan.
@@ -279,4 +281,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-Part of the [ParlayAPI](https://parlay-api.com) ecosystem: a real-time sports odds API with a free tier of 1,000 credits per month, no card required. Explore all the tools at [github.com/JacobiusMakes](https://github.com/JacobiusMakes).
+Part of the [ParlayAPI](https://parlay-api.com) ecosystem: a sports odds API with a free tier of 1,000 credits per month, no card required. Explore all the tools at [github.com/JacobiusMakes](https://github.com/JacobiusMakes).
