@@ -36,9 +36,9 @@ _SPORT_KEY_HELP = (
 )
 
 _DEMO_SPORT_HELP = (
-    "One of the six sports the keyless demo covers: americanfootball_nfl, "
-    "baseball_mlb, basketball_nba, icehockey_nhl, soccer_epl, "
-    "mma_mixed_martial_arts."
+    "One of the eight sports the keyless demo covers: americanfootball_ncaaf, "
+    "americanfootball_nfl, baseball_mlb, basketball_nba, basketball_ncaab, "
+    "icehockey_nhl, soccer_epl, mma_mixed_martial_arts."
 )
 
 

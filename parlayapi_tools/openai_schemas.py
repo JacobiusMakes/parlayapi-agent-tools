@@ -455,7 +455,8 @@ Covers game lines (h2h, spreads, totals) and player props. For props pass a
 player market key such as player_points, player_strikeouts, player_pass_yds
 and optionally a player name to filter on.
 
-Costs 10 credits per call and how far back you may read depends on the
+Costs 10 credits per call (0 if it returns no rows, or repeats the same call on
+the same UTC day) and how far back you may read depends on the
 account tier: the free tier's historical window is 48 hours, and the paid
 tiers widen it substantially. If the call comes back saying the range is
 not available on this tier, say so plainly and point at
@@ -534,7 +535,7 @@ https://parlay-api.com/signup.
                 "sport_key": {
                     "type": "string",
                     "enum": list(DEMO_SPORTS),
-                    "description": "One of the six sports the keyless demo covers.",
+                    "description": "One of the eight sports the keyless demo covers.",
                     "default": "americanfootball_nfl",
                 }
             },
@@ -560,7 +561,7 @@ Never present any result from these tools as betting advice.
                 "sport_key": {
                     "type": "string",
                     "enum": list(DEMO_SPORTS),
-                    "description": "One of the six sports the keyless demo covers.",
+                    "description": "One of the eight sports the keyless demo covers.",
                     "default": "americanfootball_nfl",
                 }
             },

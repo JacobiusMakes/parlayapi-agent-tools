@@ -7,8 +7,8 @@ No API key involved, so anyone can run this:
 Skipped by default in CI so a network blip cannot turn a code review red.
 Run it with PARLAYAPI_LIVE_TESTS=1, or with -m network.
 
-The live demo endpoints are rate limited to 60 requests per hour per IP
-(30 for arbitrage), so this file stops at the first sport with games.
+The live demo endpoints share one limit of 60 requests per hour per IP, so
+this file stops at the first sport with games and skips when rate limited.
 """
 
 from __future__ import annotations
@@ -35,7 +35,16 @@ def live_demo():
     client = ParlayAPIClient(api_key=None)
     # A sport between seasons answers with an empty board, so take the first
     # one that has games today.
-    for sport in ("basketball_nba", "icehockey_nhl", "americanfootball_nfl", "baseball_mlb"):
+    for sport in (
+        "basketball_nba",
+        "icehockey_nhl",
+        "americanfootball_nfl",
+        "basketball_ncaab",
+        "soccer_epl",
+        "mma_mixed_martial_arts",
+        "americanfootball_ncaaf",
+        "baseball_mlb",
+    ):
         try:
             demo = client.demo_odds(sport)
         except ParlayAPIError as exc:
@@ -82,4 +91,6 @@ def test_unsupported_demo_sport_reports_the_supported_list():
     client = ParlayAPIClient(api_key=None)
     with pytest.raises(ParlayAPIError) as excinfo:
         client.demo_odds("not_a_real_sport")
+    if excinfo.value.status == 429:
+        pytest.skip(f"live demo endpoint rate limited: {excinfo.value}")
     assert set(excinfo.value.available_demo_sports) == set(DEMO_SPORTS)

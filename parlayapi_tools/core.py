@@ -50,11 +50,13 @@ __version__ = "0.1.1"
 DEFAULT_BASE_URL = "https://parlay-api.com"
 
 #: Sport keys the keyless demo endpoints accept. Source: the 400 body the
-#: live API returns for an unsupported demo sport, read 2026-09-01.
+#: live API returns for an unsupported demo sport, read 2026-12-24.
 DEMO_SPORTS: tuple[str, ...] = (
+    "americanfootball_ncaaf",
     "americanfootball_nfl",
     "baseball_mlb",
     "basketball_nba",
+    "basketball_ncaab",
     "icehockey_nhl",
     "mma_mixed_martial_arts",
     "soccer_epl",
@@ -705,7 +707,8 @@ class ParlayAPIClient:
     ) -> Any:
         """GET /v1/historical/sports/{sport_key}/closing-odds. Key required.
 
-        10 credits per call. Availability depends on tier. Returns the
+        10 credits per call; 0 with no rows or on a same-day repeat.
+        Availability depends on tier. Returns the
         decoded JSON as sent, for the same reason as best_line.
         """
         return self._request(
