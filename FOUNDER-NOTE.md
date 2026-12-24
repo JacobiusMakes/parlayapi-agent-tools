@@ -61,6 +61,6 @@ were done. Do not hand write a fixture.
 
 ## 4. Tag and release
 
-`v0.1.0` is tagged and released on GitHub. Later releases: bump `version` in
+Releases are on GitHub (latest wheel: `v0.1.1`). Later releases: bump `version` in
 `pyproject.toml` and `__version__` in `parlayapi_tools/core.py` together.
 `tests/test_packaging.py` fails if they disagree, so a half done bump cannot ship.

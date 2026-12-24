@@ -45,9 +45,10 @@ For a worked example with dated observations, [compare the two Atlanta moneyline
 
 ## Install
 
-Install the versioned Python 3.10+ wheel from GitHub Releases. The core client and the raw tool definitions use the standard library. Try this inside your project's virtual environment:
+Install the versioned Python 3.10+ wheel from GitHub Releases. The core client and the raw tool definitions use the standard library. Create a virtual environment in your project first (some system Pythons refuse to install outside one):
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate   # Windows: py -m venv .venv, then .venv\Scripts\activate
 python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl
 python -c "from parlayapi_tools.openai_schemas import OPENAI_TOOLS; print([tool['function']['name'] for tool in OPENAI_TOOLS])"
 ```
@@ -72,23 +73,34 @@ includes a fictional offline example. Select a public demo separately to inspect
 
 ## Framework examples
 
-Configure your model provider separately. For the three keyed tools, supply your ParlayAPI key
-through the local environment or a server-side secret store.
+Each example needs your model provider's key (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY`), and its
+model calls are billed by that provider. For the three keyed tools, supply your ParlayAPI key
+through the local environment or a server-side secret store. Without it the three keyless tools
+still work and the keyed ones answer with an error that says how to get a key.
+
+The adapter extras from [Install](#install) do not include the model provider packages:
+
+```sh
+python -m pip install langchain langchain-openai    # LangChain example
+python -m pip install llama-index-llms-openai       # LlamaIndex example, plus the [llamaindex] extra
+python -m pip install openai                        # OpenAI example
+python -m pip install anthropic                     # Anthropic example
+```
 
 ### LangChain
 
 ```python
+from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
-from langgraph.prebuilt import create_react_agent
 from parlayapi_tools.langchain import get_parlayapi_tools
 
-agent = create_react_agent(
+agent = create_agent(
     ChatOpenAI(model="gpt-4o-mini"),
     get_parlayapi_tools(),
 )
 
 result = agent.invoke({
-    "messages": [("user", "Which book has the best price on the Chiefs this week?")]
+    "messages": [("user", "Which book has the best price on the next Boston Celtics game?")]
 })
 print(result["messages"][-1].content)
 ```
@@ -96,6 +108,8 @@ print(result["messages"][-1].content)
 ### LlamaIndex
 
 ```python
+import asyncio
+
 from llama_index.llms.openai import OpenAI
 from llama_index.core.agent.workflow import FunctionAgent
 from parlayapi_tools.llamaindex import get_parlayapi_tools
@@ -105,12 +119,18 @@ agent = FunctionAgent(
     llm=OpenAI(model="gpt-4o-mini"),
 )
 
-print(await agent.run("What are tonight's NHL moneylines, and where is the best price?"))
+
+async def main():
+    print(await agent.run("What are the next NHL moneylines, and where is the best price?"))
+
+asyncio.run(main())
 ```
 
 ### OpenAI function calling, no framework
 
 ```python
+import json
+
 from openai import OpenAI
 from parlayapi_tools.openai_schemas import OPENAI_TOOLS, dispatch
 
@@ -121,33 +141,56 @@ response = client.chat.completions.create(
     model="gpt-4o-mini", messages=messages, tools=OPENAI_TOOLS
 )
 
-for call in response.choices[0].message.tool_calls or []:
-    import json
-    result = dispatch(call.function.name, json.loads(call.function.arguments))
-    # append the result as a tool message and call the model again
+reply = response.choices[0].message
+if reply.tool_calls:
+    messages.append(reply)
+    for call in reply.tool_calls:
+        result = dispatch(call.function.name, json.loads(call.function.arguments))
+        messages.append(
+            {"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)}
+        )
+    response = client.chat.completions.create(
+        model="gpt-4o-mini", messages=messages, tools=OPENAI_TOOLS
+    )
+print(response.choices[0].message.content)
 ```
 
 ### Anthropic tool use, no framework
 
 ```python
+import json
+
 import anthropic
 from parlayapi_tools.openai_schemas import ANTHROPIC_TOOLS, dispatch
 
 client = anthropic.Anthropic()
+messages = [{"role": "user", "content": "Best moneyline price on the next Celtics game?"}]
+
 response = client.messages.create(
-    model="claude-opus-5",
-    max_tokens=4096,
-    tools=ANTHROPIC_TOOLS,
-    messages=[{"role": "user", "content": "Best moneyline price on the Yankees tonight?"}],
+    model="claude-opus-5", max_tokens=4096, tools=ANTHROPIC_TOOLS, messages=messages
 )
 
-for block in response.content:
-    if block.type == "tool_use":
-        result = dispatch(block.name, block.input)
+results = [
+    {
+        "type": "tool_result",
+        "tool_use_id": block.id,
+        "content": json.dumps(dispatch(block.name, block.input)),
+    }
+    for block in response.content
+    if block.type == "tool_use"
+]
+if results:
+    messages.append({"role": "assistant", "content": response.content})
+    messages.append({"role": "user", "content": results})
+    response = client.messages.create(
+        model="claude-opus-5", max_tokens=4096, tools=ANTHROPIC_TOOLS, messages=messages
+    )
+print("".join(block.text for block in response.content if block.type == "text"))
 ```
 
 `dispatch()` returns plain JSON serialisable dicts, including for failures, so a tool error never
-takes the agent loop down with it.
+takes the agent loop down with it. Each example above runs one round of tool calls. A model that
+asks for a second round (for instance to look up a sport key first) needs the same steps in a loop.
 
 ## Keyless demo, nothing to sign up for
 
@@ -171,7 +214,9 @@ start and the time you ran the tool describe different things.
 
 The keyless demo is capped by the API at moneyline only, the first 5 games, and 60 requests per
 hour per IP, across these six sports: `americanfootball_nfl`, `baseball_mlb`, `basketball_nba`,
-`icehockey_nhl`, `soccer_epl`, `mma_mixed_martial_arts`.
+`icehockey_nhl`, `soccer_epl`, `mma_mixed_martial_arts`. A sport between seasons can return zero
+events (baseball in winter, for example), so try `basketball_nba` or `icehockey_nhl` first from
+October to April.
 
 ## The tools
 

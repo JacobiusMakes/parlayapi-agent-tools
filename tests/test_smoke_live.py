@@ -8,7 +8,7 @@ Skipped by default in CI so a network blip cannot turn a code review red.
 Run it with PARLAYAPI_LIVE_TESTS=1, or with -m network.
 
 The live demo endpoints are rate limited to 60 requests per hour per IP
-(30 for arbitrage), so this file makes exactly two calls.
+(30 for arbitrage), so this file stops at the first sport with games.
 """
 
 from __future__ import annotations
@@ -33,15 +33,21 @@ pytestmark = [
 @pytest.fixture(scope="module")
 def live_demo():
     client = ParlayAPIClient(api_key=None)
-    try:
-        return client.demo_odds("baseball_mlb")
-    except ParlayAPIError as exc:
-        pytest.skip(f"live demo endpoint unavailable: {exc}")
+    # A sport between seasons answers with an empty board, so take the first
+    # one that has games today.
+    for sport in ("basketball_nba", "icehockey_nhl", "americanfootball_nfl", "baseball_mlb"):
+        try:
+            demo = client.demo_odds(sport)
+        except ParlayAPIError as exc:
+            pytest.skip(f"live demo endpoint unavailable: {exc}")
+        if demo.events:
+            return demo
+    pytest.skip("no demo sport returned events")
 
 
 def test_demo_odds_end_to_end(live_demo):
     assert live_demo.demo is True
-    assert live_demo.sport_key == "baseball_mlb"
+    assert live_demo.sport_key in DEMO_SPORTS
     assert live_demo.events, "the demo should return events"
     assert live_demo.events_returned == len(live_demo.events)
     assert live_demo.demo_signup_url.startswith("https://parlay-api.com")

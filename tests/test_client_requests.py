@@ -242,3 +242,14 @@ class TestHTTPErrors:
         with pytest.raises(ParlayAPIError) as excinfo:
             ParlayAPIClient(api_key="k").get_odds("baseball_mlb")
         assert "parlay-api.com" in str(excinfo.value)
+
+
+def test_an_empty_board_is_explained_and_not_reported_as_an_error(capture):
+    from parlayapi_tools.openai_schemas import dispatch
+
+    result = dispatch(
+        "parlayapi_get_odds", {"sport_key": "baseball_mlb"}, client=ParlayAPIClient("test-key")
+    )
+    assert result["ok"] is True
+    assert result["events_returned"] == 0
+    assert "between seasons" in result["empty_board"]

@@ -110,6 +110,12 @@ def _error_result(exc: ParlayAPIError) -> dict[str, Any]:
     return out
 
 
+_EMPTY_BOARD = (
+    "No events came back. The sport may be between seasons or have no games listed "
+    "now. This is not an error."
+)
+
+
 def _guard(fn: Callable[..., Any]) -> Callable[..., Any]:
     """Turn a raised ParlayAPIError into a result dict the model can read."""
 
@@ -171,6 +177,8 @@ def _h_get_odds(
         "events_returned": len(events),
         "odds_format": odds_format,
     }
+    if not events:
+        result["empty_board"] = _EMPTY_BOARD
     if as_text:
         result["summary"] = format_events_for_llm(events, first_market)
     else:
@@ -237,6 +245,8 @@ def _h_demo_odds(
         "requests_left_this_hour": demo.demo_remaining_hour,
         "note": demo.demo_message,
     }
+    if not demo.events:
+        result["empty_board"] = _EMPTY_BOARD
     if as_text:
         result["summary"] = format_events_for_llm(demo.events, "h2h")
     else:
@@ -284,7 +294,7 @@ List every sport key ParlayAPI serves, with its human title and group
 (Baseball, American Football, Soccer, and so on). Call this FIRST whenever
 you are unsure which sport key another ParlayAPI tool wants: every other
 tool takes a key from this list, and a made up key fails rather than being
-guessed at. Covers 90+ sport keys including the major US leagues, the
+guessed at. Covers the major US leagues, the
 soccer catalog, MMA, boxing, cricket and esports. Free: no API key and no
 credits are needed for this call.
 """,
