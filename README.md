@@ -9,6 +9,18 @@ plain OpenAI or Anthropic function calling.
 
 Free 1,000 credits a month, no card. Starter is $5 a month for 20,000 credits ([all plans](https://parlay-api.com/pricing)). For Claude Code, the hosted [MCP server](https://github.com/JacobiusMakes/parlay-api-mcp#claude-code) is one command.
 
+## Try it in a minute
+
+No key (Python 3.10+; on Windows create the environment with `py -m venv .venv` and activate it with `.venv\Scripts\activate`):
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl
+python -c 'from parlayapi_tools.openai_schemas import dispatch; r = dispatch("parlayapi_demo_odds", {"sport_key": "basketball_nba"}); print(r.get("summary") or r)'
+```
+
+It prints upcoming NBA games with each sportsbook's moneyline and update time, the same summary a model receives. The adapter below needs the [LangChain extras](#install).
+
 Start with a public moneyline sample for one sport. Three tools run without an API key.
 The keyed tools request odds, compare returned prices and read historical closing odds.
 Bookmaker coverage depends on the fixture, market, filters and account plan.
