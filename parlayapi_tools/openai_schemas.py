@@ -326,7 +326,7 @@ credits are needed for this call.
     ToolSpec(
         name="parlayapi_get_odds",
         description="""
-Read bookmaker odds for one sport. The catalogue covers 30+ sportsbooks.
+Read bookmaker odds for one sport. The catalogue covers about 30 sportsbooks, exchanges and fantasy apps.
 Which prices return depends on the fixture, market, filters and plan.
 Report the returned book, selection, price and market update time when
 available. The scheduled start is a different clock.

@@ -146,7 +146,7 @@ class TestHonesty:
         assert "https://parlay-api.com/signup" in self.ALL_TEXT
 
     def test_book_count_claim_matches_the_approved_wording(self):
-        assert "30+ sportsbooks" in self.ALL_TEXT
+        assert "about 30 sportsbooks" in self.ALL_TEXT
         for overclaim in ("40+ sportsbooks", "50+ sportsbooks", "every sportsbook"):
             assert overclaim not in self.ALL_TEXT
 
