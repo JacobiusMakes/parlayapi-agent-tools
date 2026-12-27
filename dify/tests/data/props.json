@@ -1,0 +1,136 @@
+{
+"id": "046360837a3cbcab7153f0758a8cb503",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-27T23:10:00Z",
+"home_team": "Cleveland Cavaliers",
+"away_team": "Washington Wizards",
+"bookmakers": [
+{
+"key": "sleeper",
+"title": "Sleeper",
+"last_update": "2026-12-27T07:35:38Z",
+"markets": [
+{
+"key": "player_points",
+"last_update": "2026-12-27T07:35:14Z",
+"outcomes": [
+{
+"name": "Over AJ Dybantsa",
+"description": "AJ Dybantsa",
+"price": -128,
+"point": 18.5
+},
+{
+"name": "Under AJ Dybantsa",
+"description": "AJ Dybantsa",
+"price": -128,
+"point": 18.5
+},
+{
+"name": "Over Evan Mobley",
+"description": "Evan Mobley",
+"price": -132,
+"point": 17.5
+},
+{
+"name": "Under Evan Mobley",
+"description": "Evan Mobley",
+"price": -123,
+"point": 17.5
+}
+],
+"oldest_price_ms": 1798356914733,
+"age_seconds": 31.3
+}
+],
+"last_update_ms": 1798356938824,
+"stale_seconds": 6.5
+},
+{
+"key": "underdog",
+"title": "Underdog Fantasy",
+"last_update": "2026-12-27T07:35:41Z",
+"markets": [
+{
+"key": "player_points",
+"last_update": "2026-12-27T07:35:23Z",
+"outcomes": [
+{
+"name": "Over AJ Dybantsa",
+"description": "AJ Dybantsa",
+"price": -104,
+"point": 18.5
+},
+{
+"name": "Under AJ Dybantsa",
+"description": "AJ Dybantsa",
+"price": -121,
+"point": 18.5
+},
+{
+"name": "Over Evan Mobley",
+"description": "Evan Mobley",
+"price": -105,
+"point": 17.5
+},
+{
+"name": "Under Evan Mobley",
+"description": "Evan Mobley",
+"price": -118,
+"point": 17.5
+}
+],
+"oldest_price_ms": 1798356734091,
+"age_seconds": 211.2
+}
+],
+"last_update_ms": 1798356941170,
+"stale_seconds": 4.16
+},
+{
+"key": "fliff",
+"title": "Fliff",
+"last_update": "2026-12-27T07:35:44Z",
+"markets": [
+{
+"key": "player_points",
+"last_update": "2026-12-27T07:31:29Z",
+"outcomes": [
+{
+"name": "Over Evan Mobley",
+"description": "Evan Mobley",
+"price": -125,
+"point": 17.5
+},
+{
+"name": "Under Evan Mobley",
+"description": "Evan Mobley",
+"price": -115,
+"point": 17.5
+},
+{
+"name": "Over AJ Dybantsa",
+"description": "AJ Dybantsa",
+"price": -120,
+"point": 18.5
+},
+{
+"name": "Under AJ Dybantsa",
+"description": "AJ Dybantsa",
+"price": -120,
+"point": 18.5
+}
+],
+"oldest_price_ms": 1798355086036,
+"last_observed_ms": 1798356689237,
+"age_seconds": 256.1
+}
+],
+"last_update_ms": 1798356944767,
+"stale_seconds": 0.56
+}
+],
+"canonical_event_id": "d1b87f22ee7d4754",
+"commence_time_reported": true
+}

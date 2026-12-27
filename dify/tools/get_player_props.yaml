@@ -1,0 +1,85 @@
+identity:
+  name: get_player_props
+  author: parlayapi
+  label:
+    en_US: "Get player props"
+description:
+  human:
+    en_US: "Shows player prop lines and prices of one game across sources. Costs one credit per market and region."
+  llm: "Get player prop lines (over and under) for one game across sportsbooks and fantasy apps in American odds. Needs a game id from list_games. Costs one credit per market and region. Does not place bets."
+parameters:
+  - name: sport
+    type: string
+    required: true
+    label:
+      en_US: "Sport key"
+    human_description:
+      en_US: "Sport key, for example americanfootball_nfl. List Sports shows all of them."
+    llm_description: "Sport key such as americanfootball_nfl, basketball_nba, icehockey_nhl, baseball_mlb, americanfootball_ncaaf, basketball_ncaab or soccer_epl. Use list_sports for others."
+    form: llm
+  - name: game_id
+    type: string
+    required: true
+    label:
+      en_US: "Game id"
+    human_description:
+      en_US: "The game id from List Games."
+    llm_description: "The id of the game, from list_games."
+    form: llm
+  - name: markets
+    type: string
+    required: true
+    label:
+      en_US: "Markets"
+    human_description:
+      en_US: "For example player_points, player_rebounds, player_pass_yds. Several separated by commas."
+    llm_description: "Comma separated prop markets, for example player_points, player_rebounds, player_assists, player_pass_yds, player_rush_yds, player_reception_yds, player_shots_on_goal."
+    form: llm
+  - name: player
+    type: string
+    required: false
+    label:
+      en_US: "Player"
+    human_description:
+      en_US: "Only this player. Part of the name is enough."
+    llm_description: "Optional. Part of a player name."
+    form: llm
+  - name: regions
+    type: string
+    required: false
+    default: "us"
+    label:
+      en_US: "Regions"
+    human_description:
+      en_US: "us, us_dfs (fantasy apps), us_ex (exchanges), uk, eu or au. Several separated by commas."
+    llm_description: "Comma separated regions: us, us_dfs (fantasy apps), us_ex (exchanges), uk, eu, au. Default us. Each one multiplies the credits."
+    form: llm
+  - name: bookmakers
+    type: string
+    required: false
+    label:
+      en_US: "Sources"
+    human_description:
+      en_US: "Optional. Keys separated by commas, for example draftkings,fanduel. Empty means all in the region."
+    llm_description: "Optional. Comma separated source keys such as draftkings,fanduel,betmgm. Leave empty for all."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    ok:
+      type: boolean
+      description: False when no data could be read. message then says why.
+    message:
+      type: string
+      description: The same text as the text output.
+    game:
+      type: object
+      description: "The game."
+    prices:
+      type: array
+      items:
+        type: object
+      description: "Flat rows: market, name, player, point, price, book, updated."
+extra:
+  python:
+    source: tools/get_player_props.py

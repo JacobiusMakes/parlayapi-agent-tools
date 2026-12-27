@@ -1,0 +1,89 @@
+identity:
+  name: get_odds
+  author: parlayapi
+  label:
+    en_US: "Get odds"
+description:
+  human:
+    en_US: "Compares moneyline, spread and total prices of games across sources and names the best price per side. Costs one credit per market and region."
+  llm: "Get current American odds for games of one sport from many sportsbooks and exchanges, with the best price per side. Costs one credit per market and region. Does not place bets. Prices can change after the answer."
+parameters:
+  - name: sport
+    type: string
+    required: true
+    label:
+      en_US: "Sport key"
+    human_description:
+      en_US: "Sport key, for example americanfootball_nfl. List Sports shows all of them."
+    llm_description: "Sport key such as americanfootball_nfl, basketball_nba, icehockey_nhl, baseball_mlb, americanfootball_ncaaf, basketball_ncaab or soccer_epl. Use list_sports for others."
+    form: llm
+  - name: team
+    type: string
+    required: false
+    label:
+      en_US: "Team"
+    human_description:
+      en_US: "Only games of this team. Part of the name is enough."
+    llm_description: "Optional. Part of a team name, to return only that team's games."
+    form: llm
+  - name: markets
+    type: string
+    required: false
+    default: "h2h"
+    label:
+      en_US: "Markets"
+    human_description:
+      en_US: "h2h (moneyline), spreads, totals. Several separated by commas."
+    llm_description: "Comma separated: h2h (moneyline), spreads, totals. Default h2h. Each one costs a credit."
+    form: llm
+  - name: regions
+    type: string
+    required: false
+    default: "us"
+    label:
+      en_US: "Regions"
+    human_description:
+      en_US: "us, us_dfs (fantasy apps), us_ex (exchanges), uk, eu or au. Several separated by commas."
+    llm_description: "Comma separated regions: us, us_dfs (fantasy apps), us_ex (exchanges), uk, eu, au. Default us. Each one multiplies the credits."
+    form: llm
+  - name: bookmakers
+    type: string
+    required: false
+    label:
+      en_US: "Sources"
+    human_description:
+      en_US: "Optional. Keys separated by commas, for example draftkings,fanduel. Empty means all in the region."
+    llm_description: "Optional. Comma separated source keys such as draftkings,fanduel,betmgm. Leave empty for all."
+    form: llm
+  - name: max_games
+    type: number
+    required: false
+    default: 5
+    min: 1
+    max: 20
+    label:
+      en_US: "Most games"
+    human_description:
+      en_US: "1 to 20."
+    llm_description: "Most games to return, 1 to 20. Default 5."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    ok:
+      type: boolean
+      description: False when no data could be read. message then says why.
+    message:
+      type: string
+      description: The same text as the text output.
+    games:
+      type: array
+      items:
+        type: object
+      description: "Games with all prices in flat rows: market, name, point, price, book, updated."
+    total:
+      type: integer
+      description: "Number of games found."
+extra:
+  python:
+    source: tools/get_odds.py

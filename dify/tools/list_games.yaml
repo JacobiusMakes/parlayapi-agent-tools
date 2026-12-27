@@ -1,0 +1,60 @@
+identity:
+  name: list_games
+  author: parlayapi
+  label:
+    en_US: "List games"
+description:
+  human:
+    en_US: "Lists upcoming and current games of one sport with their game ids. Costs no credits."
+  llm: "List upcoming and current games of one sport with start time and game id. Needed before get_player_props. Costs no credits."
+parameters:
+  - name: sport
+    type: string
+    required: true
+    label:
+      en_US: "Sport key"
+    human_description:
+      en_US: "Sport key, for example americanfootball_nfl. List Sports shows all of them."
+    llm_description: "Sport key such as americanfootball_nfl, basketball_nba, icehockey_nhl, baseball_mlb, americanfootball_ncaaf, basketball_ncaab or soccer_epl. Use list_sports for others."
+    form: llm
+  - name: team
+    type: string
+    required: false
+    label:
+      en_US: "Team"
+    human_description:
+      en_US: "Only games of this team. Part of the name is enough."
+    llm_description: "Optional. Part of a team name, to return only that team's games."
+    form: llm
+  - name: max_games
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: "Most games"
+    human_description:
+      en_US: "1 to 100."
+    llm_description: "Most games to return, 1 to 100. Default 20."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    ok:
+      type: boolean
+      description: False when no data could be read. message then says why.
+    message:
+      type: string
+      description: The same text as the text output.
+    games:
+      type: array
+      items:
+        type: object
+      description: "Games with id, commence_time (UTC), away_team and home_team."
+    total:
+      type: integer
+      description: "Number of games found."
+extra:
+  python:
+    source: tools/list_games.py

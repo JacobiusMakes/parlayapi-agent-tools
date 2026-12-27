@@ -1,0 +1,982 @@
+[
+{
+"id": "046360837a3cbcab7153f0758a8cb503",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-27T23:10:00Z",
+"home_team": "Cleveland Cavaliers",
+"away_team": "Washington Wizards",
+"bookmakers": [
+{
+"key": "betmgm",
+"title": "BetMGM",
+"last_update": "2026-12-27T07:35:37Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:33:48Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -500
+},
+{
+"name": "Washington Wizards",
+"price": 380
+}
+],
+"age_seconds": 114.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:33:48Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 228.5
+},
+{
+"name": "Under",
+"price": -108,
+"point": 228.5
+}
+],
+"age_seconds": 114.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:33:48Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -110,
+"point": -11.5
+},
+{
+"name": "Washington Wizards",
+"price": -108,
+"point": 11.5
+}
+],
+"age_seconds": 114.9
+}
+],
+"last_update_ms": 1798356937746,
+"stale_seconds": 5.16
+},
+{
+"key": "draftkings",
+"title": "DraftKings",
+"last_update": "2026-12-27T07:35:34Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -511
+},
+{
+"name": "Washington Wizards",
+"price": 389
+}
+],
+"age_seconds": 33.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 228.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 228.5
+}
+],
+"age_seconds": 33.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -115,
+"point": -11.5
+},
+{
+"name": "Washington Wizards",
+"price": -105,
+"point": 11.5
+}
+],
+"age_seconds": 33.9
+}
+],
+"topped_up": true,
+"last_update_ms": 1798356934894,
+"stale_seconds": 8.01
+},
+{
+"key": "fanduel",
+"title": "FanDuel",
+"last_update": "2026-12-27T07:35:30Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:19Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -560
+},
+{
+"name": "Washington Wizards",
+"price": 420
+}
+],
+"age_seconds": 23.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:30Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 228.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 228.5
+}
+],
+"age_seconds": 12.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:00Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -108,
+"point": -11.5
+},
+{
+"name": "Washington Wizards",
+"price": -112,
+"point": 11.5
+}
+],
+"age_seconds": 42.9
+}
+],
+"last_update_ms": 1798356930526,
+"stale_seconds": 12.38
+},
+{
+"key": "bovada",
+"title": "Bovada",
+"last_update": "2026-12-27T07:35:38Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -550
+},
+{
+"name": "Washington Wizards",
+"price": 390
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 228.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 228.5
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Cleveland Cavaliers",
+"price": -105,
+"point": -12.0
+},
+{
+"name": "Washington Wizards",
+"price": -115,
+"point": 12.0
+}
+],
+"age_seconds": 4.9
+}
+],
+"last_update_ms": 1798356938000,
+"stale_seconds": 4.9
+}
+],
+"canonical_event_id": "d1b87f22ee7d4754",
+"commence_time_reported": true
+},
+{
+"id": "1d30c67715aef9faf849f46735174b51",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-27T20:40:00Z",
+"home_team": "Houston Rockets",
+"away_team": "Oklahoma City Thunder",
+"bookmakers": [
+{
+"key": "betmgm",
+"title": "BetMGM",
+"last_update": "2026-12-27T07:35:37Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:18Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -1200
+},
+{
+"name": "Oklahoma City Thunder",
+"price": 850
+}
+],
+"age_seconds": 24.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:18Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -112,
+"point": 217.5
+},
+{
+"name": "Under",
+"price": -105,
+"point": 217.5
+}
+],
+"age_seconds": 24.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:18Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -105,
+"point": -16.5
+},
+{
+"name": "Oklahoma City Thunder",
+"price": -115,
+"point": 16.5
+}
+],
+"age_seconds": 24.9
+}
+],
+"last_update_ms": 1798356937746,
+"stale_seconds": 5.16
+},
+{
+"key": "draftkings",
+"title": "DraftKings",
+"last_update": "2026-12-27T07:35:34Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:21Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -990
+},
+{
+"name": "Oklahoma City Thunder",
+"price": 650
+}
+],
+"age_seconds": 21.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:21Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -107,
+"point": 218.5
+},
+{
+"name": "Under",
+"price": -113,
+"point": 218.5
+}
+],
+"age_seconds": 21.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:21Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -116,
+"point": -15.5
+},
+{
+"name": "Oklahoma City Thunder",
+"price": -104,
+"point": 15.5
+}
+],
+"age_seconds": 21.9
+}
+],
+"topped_up": true,
+"last_update_ms": 1798356934894,
+"stale_seconds": 8.01
+},
+{
+"key": "fanduel",
+"title": "FanDuel",
+"last_update": "2026-12-27T07:35:30Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:30Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -1200
+},
+{
+"name": "Oklahoma City Thunder",
+"price": 750
+}
+],
+"age_seconds": 12.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:30Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 217.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 217.5
+}
+],
+"age_seconds": 12.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:30Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -115,
+"point": -15.5
+},
+{
+"name": "Oklahoma City Thunder",
+"price": -105,
+"point": 15.5
+}
+],
+"age_seconds": 12.9
+}
+],
+"last_update_ms": 1798356930526,
+"stale_seconds": 12.38
+},
+{
+"key": "bovada",
+"title": "Bovada",
+"last_update": "2026-12-27T07:35:38Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -1000
+},
+{
+"name": "Oklahoma City Thunder",
+"price": 625
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 218.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 218.5
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Houston Rockets",
+"price": -115,
+"point": -16.0
+},
+{
+"name": "Oklahoma City Thunder",
+"price": -105,
+"point": 16.0
+}
+],
+"age_seconds": 4.9
+}
+],
+"last_update_ms": 1798356938000,
+"stale_seconds": 4.9
+}
+],
+"canonical_event_id": "0602026ac9c6dc9e",
+"commence_time_reported": true
+},
+{
+"id": "9173759feb3f10909be60108f1844bba",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-27T23:10:00Z",
+"home_team": "Miami Heat",
+"away_team": "Charlotte Hornets",
+"bookmakers": [
+{
+"key": "betmgm",
+"title": "BetMGM",
+"last_update": "2026-12-27T07:35:37Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:34:27Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -400
+},
+{
+"name": "Charlotte Hornets",
+"price": 310
+}
+],
+"age_seconds": 75.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:34:27Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -108,
+"point": 219.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 219.5
+}
+],
+"age_seconds": 75.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:34:27Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -110,
+"point": -9.5
+},
+{
+"name": "Charlotte Hornets",
+"price": -108,
+"point": 9.5
+}
+],
+"age_seconds": 75.9
+}
+],
+"last_update_ms": 1798356937746,
+"stale_seconds": 5.16
+},
+{
+"key": "draftkings",
+"title": "DraftKings",
+"last_update": "2026-12-27T07:35:34Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -393
+},
+{
+"name": "Charlotte Hornets",
+"price": 311
+}
+],
+"age_seconds": 33.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -113,
+"point": 218.5
+},
+{
+"name": "Under",
+"price": -107,
+"point": 218.5
+}
+],
+"age_seconds": 33.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -110,
+"point": -9.5
+},
+{
+"name": "Charlotte Hornets",
+"price": -110,
+"point": 9.5
+}
+],
+"age_seconds": 33.9
+}
+],
+"topped_up": true,
+"last_update_ms": 1798356934894,
+"stale_seconds": 8.01
+},
+{
+"key": "fanduel",
+"title": "FanDuel",
+"last_update": "2026-12-27T07:35:30Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:10Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -420
+},
+{
+"name": "Charlotte Hornets",
+"price": 330
+}
+],
+"age_seconds": 32.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:30Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 219.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 219.5
+}
+],
+"age_seconds": 12.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:00Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -115,
+"point": -9.5
+},
+{
+"name": "Charlotte Hornets",
+"price": -105,
+"point": 9.5
+}
+],
+"age_seconds": 42.9
+}
+],
+"last_update_ms": 1798356930526,
+"stale_seconds": 12.38
+},
+{
+"key": "bovada",
+"title": "Bovada",
+"last_update": "2026-12-27T07:35:38Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -400
+},
+{
+"name": "Charlotte Hornets",
+"price": 300
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 219.0
+},
+{
+"name": "Under",
+"price": -110,
+"point": 219.0
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Miami Heat",
+"price": -110,
+"point": -9.5
+},
+{
+"name": "Charlotte Hornets",
+"price": -110,
+"point": 9.5
+}
+],
+"age_seconds": 4.9
+}
+],
+"last_update_ms": 1798356938000,
+"stale_seconds": 4.9
+}
+],
+"canonical_event_id": "238cf5407956a5a1",
+"commence_time_reported": true
+},
+{
+"id": "48fb7ec9af524540acac826a38b8aecf",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-27T23:10:00Z",
+"home_team": "New York Knicks",
+"away_team": "Brooklyn Nets",
+"bookmakers": [
+{
+"key": "betmgm",
+"title": "BetMGM",
+"last_update": "2026-12-27T07:35:37Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:18Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -525
+},
+{
+"name": "Brooklyn Nets",
+"price": 400
+}
+],
+"age_seconds": 24.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:18Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -108,
+"point": 213.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 213.5
+}
+],
+"age_seconds": 24.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:18Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -108,
+"point": -11.5
+},
+{
+"name": "Brooklyn Nets",
+"price": -110,
+"point": 11.5
+}
+],
+"age_seconds": 24.9
+}
+],
+"last_update_ms": 1798356937746,
+"stale_seconds": 5.16
+},
+{
+"key": "draftkings",
+"title": "DraftKings",
+"last_update": "2026-12-27T07:35:34Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -522
+},
+{
+"name": "Brooklyn Nets",
+"price": 396
+}
+],
+"age_seconds": 33.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -105,
+"point": 213.5
+},
+{
+"name": "Under",
+"price": -116,
+"point": 213.5
+}
+],
+"age_seconds": 33.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:09Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -108,
+"point": -11.5
+},
+{
+"name": "Brooklyn Nets",
+"price": -112,
+"point": 11.5
+}
+],
+"age_seconds": 33.9
+}
+],
+"topped_up": true,
+"last_update_ms": 1798356934894,
+"stale_seconds": 8.01
+},
+{
+"key": "fanduel",
+"title": "FanDuel",
+"last_update": "2026-12-27T07:35:30Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:10Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -560
+},
+{
+"name": "Brooklyn Nets",
+"price": 420
+}
+],
+"age_seconds": 32.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:30Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -110,
+"point": 213.5
+},
+{
+"name": "Under",
+"price": -110,
+"point": 213.5
+}
+],
+"age_seconds": 12.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:00Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -110,
+"point": -11.5
+},
+{
+"name": "Brooklyn Nets",
+"price": -110,
+"point": 11.5
+}
+],
+"age_seconds": 42.9
+}
+],
+"last_update_ms": 1798356930526,
+"stale_seconds": 12.38
+},
+{
+"key": "bovada",
+"title": "Bovada",
+"last_update": "2026-12-27T07:35:38Z",
+"markets": [
+{
+"key": "h2h",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -625
+},
+{
+"name": "Brooklyn Nets",
+"price": 430
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "totals",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "Over",
+"price": -105,
+"point": 213.5
+},
+{
+"name": "Under",
+"price": -115,
+"point": 213.5
+}
+],
+"age_seconds": 4.9
+},
+{
+"key": "spreads",
+"last_update": "2026-12-27T07:35:38Z",
+"outcomes": [
+{
+"name": "New York Knicks",
+"price": -110,
+"point": -11.5
+},
+{
+"name": "Brooklyn Nets",
+"price": -110,
+"point": 11.5
+}
+],
+"age_seconds": 4.9
+}
+],
+"last_update_ms": 1798356938000,
+"stale_seconds": 4.9
+}
+],
+"canonical_event_id": "5b624499613bcf24",
+"commence_time_reported": true
+}
+]

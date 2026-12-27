@@ -273,6 +273,12 @@ It travels in the `X-API-Key` header and is never put in a query string.
 
 Tier allowances and prices: [parlay-api.com/pricing](https://parlay-api.com/pricing).
 
+## Using Dify?
+
+The folder [`dify`](dify) holds a plugin for [Dify](https://dify.ai) with five read-only tools: sports, games,
+odds, player props and scores. It uses your own ParlayAPI key. Setup and examples are in its
+[README](dify/README.md).
+
 ## Already using MCP?
 
 If your agent speaks Model Context Protocol, you may not need this package at all. ParlayAPI has a

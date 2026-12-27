@@ -1,0 +1,36 @@
+identity:
+  name: list_sports
+  author: parlayapi
+  label:
+    en_US: "List sports"
+description:
+  human:
+    en_US: "Lists the sports and leagues that have data, with the key the other tools need. Costs no credits."
+  llm: "List the sports and leagues with data and their sport keys. Use it when the sport key is not known. Costs no credits."
+parameters:
+  - name: search
+    type: string
+    required: false
+    label:
+      en_US: "Search"
+    human_description:
+      en_US: "Optional. Part of a name, for example soccer."
+    llm_description: "Optional. Part of a league or sport name, for example soccer or hockey."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    ok:
+      type: boolean
+      description: False when no data could be read. message then says why.
+    message:
+      type: string
+      description: The same text as the text output.
+    sports:
+      type: array
+      items:
+        type: object
+      description: "Sports with key, title and group."
+extra:
+  python:
+    source: tools/list_sports.py

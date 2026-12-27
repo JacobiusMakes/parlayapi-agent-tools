@@ -1,0 +1,30 @@
+identity:
+  author: parlayapi
+  name: parlayapi
+  label:
+    en_US: ParlayAPI Sports Odds
+  description:
+    en_US: Sports odds, player props, games and scores from about 30 sportsbooks, exchanges and fantasy apps. Every tool only reads. Places no bets.
+  icon: icon.png
+  tags:
+    - news
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: ParlayAPI key
+    placeholder:
+      en_US: Paste your ParlayAPI key
+    help:
+      en_US: A free key has 1,000 credits a month and needs no card.
+    url: https://parlay-api.com/signup?utm_source=dify&utm_medium=marketplace&utm_campaign=dify_plugin
+tools:
+  - tools/list_sports.yaml
+  - tools/list_games.yaml
+  - tools/get_odds.yaml
+  - tools/get_player_props.yaml
+  - tools/get_scores.yaml
+extra:
+  python:
+    source: provider/parlayapi.py

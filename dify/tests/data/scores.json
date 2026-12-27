@@ -1,0 +1,68 @@
+[
+{
+"id": "266faba5d73140a25a89a48ed2f0aa66",
+"canonical_event_id": "555409a08945d79a",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-26T18:00:00Z",
+"commence_time_reported": true,
+"completed": true,
+"home_team": "Washington Wizards",
+"away_team": "Portland Trail Blazers",
+"scores": [
+{
+"name": "Washington Wizards",
+"score": "123"
+},
+{
+"name": "Portland Trail Blazers",
+"score": "113"
+}
+],
+"last_update": "2026-12-27T07:35:47Z"
+},
+{
+"id": "37be97ae447f4916c8f2a1717adb4bea",
+"canonical_event_id": "8b687e02b5df7c31",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-26T20:30:00Z",
+"commence_time_reported": true,
+"completed": true,
+"home_team": "Atlanta Hawks",
+"away_team": "Charlotte Hornets",
+"scores": [
+{
+"name": "Atlanta Hawks",
+"score": "107"
+},
+{
+"name": "Charlotte Hornets",
+"score": "111"
+}
+],
+"last_update": "2026-12-27T07:35:47Z"
+},
+{
+"id": "d038bdfe0d790d2eb8f0d7b278cfd686",
+"canonical_event_id": "ea40e6ea52b56d94",
+"sport_key": "basketball_nba",
+"sport_title": "NBA",
+"commence_time": "2026-12-26T22:00:00Z",
+"commence_time_reported": true,
+"completed": true,
+"home_team": "Utah Jazz",
+"away_team": "Indiana Pacers",
+"scores": [
+{
+"name": "Utah Jazz",
+"score": "114"
+},
+{
+"name": "Indiana Pacers",
+"score": "118"
+}
+],
+"last_update": "2026-12-27T07:35:47Z"
+}
+]
