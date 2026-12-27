@@ -26,18 +26,21 @@ class GetScoresTool(Tool):
                     "id": g.get("id"),
                     "commence_time": g.get("commence_time"),
                     "completed": g.get("completed"),
-                    "scores": {s.get("name"): s.get("score") for s in g["scores"]},
+                    "scores": {
+                        s.get("name"): s.get("score") for s in g["scores"] if isinstance(s, dict)
+                    },
                     "updated": g.get("last_update"),
                 }
                 for g in games
             ]
             if not out:
                 return "No scores found for that choice.", {"games": []}
-            text = "\n".join(
-                ", ".join(f"{n} {s}" for n, s in g["scores"].items())
-                + f" ({'final' if g['completed'] else 'in progress'}, started {g['commence_time']})"
-                for g in out
-            )
-            return text, {"games": out}
+            text = []
+            for g in out:
+                known = all(score is not None for score in g["scores"].values())
+                state = "final" if g["completed"] else "in progress" if known else "no score yet"
+                sides = ", ".join(f"{n} {s}" if known else str(n) for n, s in g["scores"].items())
+                text.append(f"{sides} ({state}, start {g['commence_time']})")
+            return "\n".join(text), {"games": out}
 
         yield from answer(self, body)

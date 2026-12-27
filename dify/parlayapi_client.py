@@ -28,7 +28,13 @@ class ApiError(Exception):
         self.status = status
 
 
-def fetch(credentials: dict[str, Any], path: str, params: dict[str, Any] | None = None) -> Any:
+def fetch(
+    credentials: dict[str, Any],
+    path: str,
+    params: dict[str, Any] | None = None,
+    kind: type = list,
+) -> Any:
+    """Return the answer. It is a list of objects, or one object with kind=dict."""
     key = str(credentials.get("api_key") or "").strip()
     if not key:
         raise ApiError(f"A ParlayAPI key is needed. A free key needs no card: {SIGNUP}", 401)
@@ -49,11 +55,14 @@ def fetch(credentials: dict[str, Any], path: str, params: dict[str, Any] | None 
         raise ApiError("ParlayAPI did not answer in time. Try again in a moment.") from exc
     if r.status_code == 200:
         try:
-            return r.json()
-        except ValueError as exc:
+            data = r.json()
+        except ValueError:
+            data = None
+        if not isinstance(data, kind):
             raise ApiError(
                 "ParlayAPI sent an answer that could not be read. Try again in a moment."
-            ) from exc
+            )
+        return [row for row in data if isinstance(row, dict)] if kind is list else data
     detail: Any = None
     try:
         detail = r.json().get("detail")
@@ -156,17 +165,15 @@ def best_lines(rows: list[dict[str, Any]]) -> list[str]:
     for market in dict.fromkeys(r["market"] for r in rows):
         mine = [r for r in rows if r["market"] == market]
         spread = "spread" in str(market)
-        # abs(): -3.5 on one team and +3.5 on the other are the same line.
-        common = Counter(
-            abs(r["point"]) if spread else r["point"] for r in mine if r["point"] is not None
-        ).most_common(1)
+        first = min((str(r["name"]) for r in mine), default="")
+
+        def line(r: dict[str, Any], spread: bool = spread, first: str = first) -> float:
+            # -3.5 on one team and +3.5 on the other are one line. +3.5 on the first is another.
+            return -r["point"] if spread and str(r["name"]) != first else r["point"]
+
+        common = Counter(line(r) for r in mine if r["point"] is not None).most_common(1)
         if common:
-            mine = [
-                r
-                for r in mine
-                if r["point"] is not None
-                and (abs(r["point"]) if spread else r["point"]) == common[0][0]
-            ]
+            mine = [r for r in mine if r["point"] is not None and line(r) == common[0][0]]
         best: dict[tuple, dict] = {}
         for r in mine:
             k = (r["name"], r["point"])
@@ -186,8 +193,7 @@ def title(game: dict[str, Any]) -> str:
 
 
 def answer(tool: Any, body: Any) -> Any:
-    """Run body() and give the same result as text and as JSON. A refusal is a normal "
-    "answer, not a crash."""
+    """Run body() and give its result as text and as JSON. A refusal is an answer, not a crash."""
     try:
         text, data = body()
         ok = True

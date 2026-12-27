@@ -10,7 +10,7 @@ class ParlayAPIProvider(ToolProvider):
         # /usage costs no credits. Only a refused key is a bad key: a used-up plan or a rate limit
         # still proves that the key is real.
         try:
-            fetch(credentials, "/usage")
+            fetch(credentials, "/usage", kind=dict)
         except ApiError as exc:
             if exc.status in (402, 429):
                 return

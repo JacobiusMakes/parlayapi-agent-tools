@@ -223,3 +223,55 @@ def test_key_check(web):
         web["reply"] = reply
         with pytest.raises(Exception, match="key"):
             provider.validate_credentials({"api_key": key})
+
+
+@pytest.mark.parametrize("cls", [GetOddsTool, GetScoresTool, ListGamesTool, ListSportsTool])
+def test_an_unexpected_answer_is_said_plainly(web, cls):
+    web["reply"] = Reply(200, {"message": "x"})
+    text, data = run(cls, sport="basketball_nba")
+    assert data["ok"] is False and "could not be read" in text
+    web["reply"] = Reply(200, ["x", None])
+    assert run(cls, sport="basketball_nba")[1]["ok"]
+
+
+def test_an_unexpected_props_answer(web):
+    web["reply"] = Reply(200, [])
+    _, data = run(GetPlayerPropsTool, sport="basketball_nba", game_id="abcd1234", markets="x")
+    assert data["ok"] is False
+
+
+def test_a_scorer_market_keeps_the_player_name(web):
+    outcomes = [{"name": "Josh Allen", "description": "Josh Allen", "price": 120}]
+    web["reply"] = Reply(
+        200,
+        {
+            "away_team": "A",
+            "home_team": "B",
+            "bookmakers": [
+                {"title": "X", "markets": [{"key": "player_anytime_td", "outcomes": outcomes}]}
+            ],
+        },
+    )
+    text, _ = run(GetPlayerPropsTool, sport="americanfootball_nfl", game_id="abcd1234", markets="x")
+    assert "Josh Allen player_anytime_td: Yes +120 X" in text
+
+
+def test_opposite_spreads_are_two_lines():
+    rows = [
+        dict(market="spreads", name=n, point=p, price=c, book=b)
+        for n, p, c, b in (
+            ("H", -1.5, 150, "X"),
+            ("A", 1.5, -180, "X"),
+            ("H", 1.5, -200, "Y"),
+            ("A", -1.5, 170, "Y"),
+        )
+    ]
+    assert client.best_lines(rows) == [
+        "  spreads, best of 1 source: H -1.5 +150 (X), A +1.5 -180 (X)"
+    ]
+
+
+def test_a_game_without_scores_is_not_in_progress(web):
+    scores = [{"name": "A", "score": None}, {"name": "B", "score": None}]
+    web["reply"] = Reply(200, [{"commence_time": "t", "completed": False, "scores": scores}])
+    assert run(GetScoresTool, sport="basketball_nba")[0] == "A, B (no score yet, start t)"

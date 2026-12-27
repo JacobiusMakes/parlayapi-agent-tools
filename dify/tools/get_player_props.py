@@ -42,6 +42,7 @@ class GetPlayerPropsTool(Tool):
                 self.runtime.credentials,
                 f"/sports/{sport}/events/{quote(unquote(game), safe='')}/odds",
                 params,
+                dict,
             )
             want = str(p.get("player") or "").strip().lower()
             rows = [
@@ -53,7 +54,13 @@ class GetPlayerPropsTool(Tool):
                 return "No prices for that choice in this game right now.", {"prices": []}
             groups: dict[tuple, dict[str, list[str]]] = {}
             for r in rows:
-                side = str(r["name"]).split(" ", 1)[0] if r["player"] else str(r["name"])
+                side = str(r["name"])
+                if r["player"]:
+                    first = side.split(" ", 1)[0]
+                    if first in ("Over", "Under", "Yes", "No"):
+                        side = first
+                    elif side == r["player"]:
+                        side = "Yes"
                 if side == "Yes" and r["point"] is not None:
                     side = "Over"  # one-sided offers such as "215 or more yards"
                 at = groups.setdefault((r["player"] or "", one_name(r["market"]), r["point"]), {})
