@@ -34,7 +34,7 @@ except ImportError as _exc:  # pragma: no cover
             "parlayapi_tools.llamaindex needs LlamaIndex. Install it with:\n"
             "    pip install 'parlayapi-agent-tools[llamaindex] @ "
             "https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/"
-            "v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl'\n"
+            "v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl'\n"
             "or\n"
             "    pip install llama-index-core\n"
             "The rest of parlayapi_tools works without it."

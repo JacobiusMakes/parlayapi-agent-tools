@@ -17,7 +17,7 @@ No key (Python 3.10+; on Windows, in place of the first line, run `py -m venv .v
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
-python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl
+python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl
 python -c "from parlayapi_tools.openai_schemas import dispatch; r = dispatch('parlayapi_demo_odds', {'sport_key': 'basketball_nba'}); print(r.get('summary') or r)"
 ```
 
@@ -63,16 +63,16 @@ Install the versioned Python 3.10+ wheel from GitHub Releases. The core client a
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # Windows: py -m venv .venv, then .venv\Scripts\activate
-python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl
+python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl
 python -c "from parlayapi_tools.openai_schemas import OPENAI_TOOLS; print([tool['function']['name'] for tool in OPENAI_TOOLS])"
 ```
 
-The second command lists the six registered tools locally. To inspect their arguments without installing Python, download the [OpenAI Chat Completions tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/openai-chat-tools.json) or the [Anthropic tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/anthropic-tools.json). These JSON files describe the tools. Your application handles execution and returns results to the model.
+The second command lists the six registered tools locally. To inspect their arguments without installing Python, download the [OpenAI Chat Completions tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/openai-chat-tools.json) or the [Anthropic tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/anthropic-tools.json). These JSON files describe the tools. Your application handles execution and returns results to the model.
 
 For the LangChain adapter, install the wheel with its optional dependencies:
 
 ```sh
-python -m pip install "parlayapi-agent-tools[langchain] @ https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.1/parlayapi_agent_tools-0.1.1-py3-none-any.whl"
+python -m pip install "parlayapi-agent-tools[langchain] @ https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl"
 ```
 
 Use `[llamaindex]` for the LlamaIndex adapter. For a source install, clone this repository and run `python -m pip install .` from the checkout.
@@ -218,7 +218,7 @@ else:
     print(result)
 ```
 
-A successful empty board reports zero events. A failed response returns an error. For a priced
+If the parser finds no events, inspect the response before ruling out a malformed row. For a priced
 market, read the bookmaker and selection together with its reported market update time. The event
 start and the time you ran the tool describe different things.
 
@@ -247,6 +247,8 @@ Every path, query parameter and credit cost above was read from
 parameter it does not list.
 
 ## How many credits would this tool call use?
+
+With version 0.1.2, asking `parlayapi_get_odds` for `h2h,spreads` gives you a moneyline section and a spread section from the same response. Earlier versions showed only the first market in the text summary. If you already saved the full response, check it before spending credits on a second request. Set `as_text=False` in Python for the event records.
 
 An NBA assistant checks prices every 15 minutes for six hours a day. Over 30 days that is 720 checks. The user asks for point spreads alongside the moneyline. The number of checks stays the same.
 
