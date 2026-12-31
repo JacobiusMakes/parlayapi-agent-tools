@@ -29,14 +29,17 @@ def test_watchlist(monkeypatch):
     exec(demo, namespace)
     summarize = namespace["main"]
     assert summarize([{"ok": True, "prices": namespace["rows"]}], "Alex Lee") == {
-        "summary": "Alex Lee: 2 priced rows"
+        "summary": (
+            "Alex Lee: 3 priced rows | player_points: 2 rows, lines 24.5"
+            " | player_points_alternate: 1 row, lines 29.5"
+        )
     }
     names = " evan mobley, AJ Dybantsa, Evan, Missing, Other "
     for data in (report, [report]):
         result = summarize(data, names)["summary"].splitlines()
         assert result == [
-            "evan mobley: 6 priced rows",
-            "AJ Dybantsa: 6 priced rows",
+            "evan mobley: 6 priced rows | player_points: 6 rows, lines 17.5",
+            "AJ Dybantsa: 6 priced rows | player_points: 6 rows, lines 18.5",
             "Evan: 0 priced rows",
             "Missing: 0 priced rows",
             "Other: 0 priced rows",
