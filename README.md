@@ -9,6 +9,8 @@ plain OpenAI or Anthropic function calling.
 
 Free 1,000 credits a month, no card. Starter is $5 a month for 20,000 credits ([all plans](https://parlay-api.com/pricing)). For Claude Code, the hosted [MCP server](https://github.com/JacobiusMakes/parlay-api-mcp#claude-code) is one command.
 
+Using Dify? [Check five players with one game request](examples/dify-watchlist.md). The Player filter runs after the fetch, so a loop can spend five credits checking the same data. Try the filter offline first.
+
 ## Try it in a minute
 
 No key (Python 3.10+; on Windows, in place of the first line, run `py -m venv .venv` and then `.venv\Scripts\activate`):
