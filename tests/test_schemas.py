@@ -146,6 +146,35 @@ class TestHonesty:
         assert "no card" in self.ALL_TEXT
         assert "https://parlay-api.com/signup" in self.ALL_TEXT
 
+    @pytest.mark.parametrize("provider", ["openai", "anthropic"])
+    def test_odds_tool_prices_named_books_instead_of_regions(self, provider):
+        if provider == "openai":
+            tools = [t["function"] for t in OPENAI_TOOLS]
+            schema = "parameters"
+        else:
+            tools = ANTHROPIC_TOOLS
+            schema = "input_schema"
+        tool = next(t for t in tools if t["name"] == "parlayapi_get_odds")
+        rules = " ".join(tool["description"].split())
+        assert "per billable market per region" in rules
+        assert "1 to 10 books cost 1 credit" in rules
+        assert "11 to 20 cost 2" in rules
+        assert "round up" in rules
+        fields = tool[schema]["properties"]
+        assert "unless you name bookmakers" in fields["regions"]["description"]
+        books = fields["bookmakers"]["description"]
+        assert "override regions for both filtering and billing" in books
+
+    def test_odds_frameworks_describe_the_same_book_pricing(self):
+        pytest.importorskip("pydantic")
+        from parlayapi_tools._argschemas import GetOddsArgs
+
+        fields = GetOddsArgs.model_json_schema()["properties"]
+        assert "unless you name bookmakers" in fields["regions"]["description"]
+        books = fields["bookmakers"]["description"]
+        assert "override regions for both filtering and billing" in books
+        assert "each group of up to 10" in books
+
     def test_book_count_claim_matches_the_approved_wording(self):
         assert "about 30 sportsbooks" in self.ALL_TEXT
         for overclaim in ("40+ sportsbooks", "50+ sportsbooks", "every sportsbook"):

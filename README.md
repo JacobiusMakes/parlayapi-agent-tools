@@ -17,7 +17,7 @@ No key (Python 3.10+; on Windows, in place of the first line, run `py -m venv .v
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
-python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl
+python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.3/parlayapi_agent_tools-0.1.3-py3-none-any.whl
 python -c "from parlayapi_tools.openai_schemas import dispatch; r = dispatch('parlayapi_demo_odds', {'sport_key': 'basketball_nba'}); print(r.get('summary') or r)"
 ```
 
@@ -63,16 +63,16 @@ Install the versioned Python 3.10+ wheel from GitHub Releases. The core client a
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # Windows: py -m venv .venv, then .venv\Scripts\activate
-python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl
+python -m pip install https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.3/parlayapi_agent_tools-0.1.3-py3-none-any.whl
 python -c "from parlayapi_tools.openai_schemas import OPENAI_TOOLS; print([tool['function']['name'] for tool in OPENAI_TOOLS])"
 ```
 
-The second command lists the six registered tools locally. To inspect their arguments without installing Python, download the [OpenAI Chat Completions tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/openai-chat-tools.json) or the [Anthropic tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/anthropic-tools.json). These JSON files describe the tools. Your application handles execution and returns results to the model.
+The second command lists the six registered tools locally. To inspect their arguments without installing Python, download the [OpenAI Chat Completions tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.3/openai-chat-tools.json) or the [Anthropic tool definitions](https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.3/anthropic-tools.json). These JSON files describe the tools. Your application handles execution and returns results to the model.
 
 For the LangChain adapter, install the wheel with its optional dependencies:
 
 ```sh
-python -m pip install "parlayapi-agent-tools[langchain] @ https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl"
+python -m pip install "parlayapi-agent-tools[langchain] @ https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/v0.1.3/parlayapi_agent_tools-0.1.3-py3-none-any.whl"
 ```
 
 Use `[llamaindex]` for the LlamaIndex adapter. For a source install, clone this repository and run `python -m pip install .` from the checkout.
@@ -234,13 +234,26 @@ April.
 | Tool | Key needed | Credits | Endpoint |
 | --- | --- | --- | --- |
 | `parlayapi_list_sports` | no | free | `GET /v1/sports` |
-| `parlayapi_get_odds` | yes | markets x regions | `GET /v1/sports/{sport_key}/odds` |
+| `parlayapi_get_odds` | yes | Per billable market, 1 credit per region or per group of up to 10 named books | `GET /v1/sports/{sport_key}/odds` |
 | `parlayapi_get_best_line` | yes | 5 | `GET /v1/sports/{sport_key}/best-line` |
 | `parlayapi_get_historical_closing_odds` | yes | 10 (0 with no rows or on a same-day repeat) | `GET /v1/historical/sports/{sport_key}/closing-odds` |
 | `parlayapi_demo_odds` | no | free | `GET /v1/try/{sport_key}/odds` |
 | `parlayapi_demo_positive_ev` | no | free | `GET /v1/try/{sport_key}/ev` |
 
-Every path, query parameter and credit cost above was read from
+For `parlayapi_get_odds`, named bookmakers override regions for both filtering and billing.
+Count the accepted bookmaker keys in your request, divide by 10 and round up.
+For one billable `h2h` market, 1 to 10 books cost 1 credit, 11 to 20 cost 2, and 21 to 30 cost 3.
+For example, 960 billable Premier League checks with `regions=uk` alone use 960 credits.
+Naming 11 accepted books instead uses 1,920 credits. Home, draw and away are outcomes of
+one market. Check that each book actually quotes all three.
+
+For personal use over eight two-hour matchdays at one check per minute, the single-region
+example fits [Free](https://parlay-api.com/signup?utm_source=github&utm_medium=agent_tools&utm_campaign=agent_named_books&utm_content=uk_region).
+The 11-book example fits [Starter monthly](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github&utm_medium=agent_tools&utm_campaign=agent_named_books&utm_content=eleven_books).
+Allow for other calls, retries and additional markets. Naming books can include prices
+outside the UK even when you send `regions=uk`.
+
+The original route and parameter reference was drawn from
 [parlay-api.com/openapi.json](https://parlay-api.com/openapi.json) and
 `/v1/meta/credit-costs` on 2026-09-01. A trimmed copy of that document ships in
 `tests/fixtures/openapi_subset.json`, and the test suite fails if this client ever sends a
@@ -248,7 +261,7 @@ parameter it does not list.
 
 ## How many credits would this tool call use?
 
-With version 0.1.2, asking `parlayapi_get_odds` for `h2h,spreads` gives you a moneyline section and a spread section from the same response. Earlier versions showed only the first market in the text summary. If you already saved the full response, check it before spending credits on a second request. Set `as_text=False` in Python for the event records.
+Since version 0.1.2, asking `parlayapi_get_odds` for `h2h,spreads` gives you a moneyline section and a spread section from the same response. Earlier versions showed only the first market in the text summary. If you already saved the full response, check it before spending credits on a second request. Set `as_text=False` in Python for the event records.
 
 An NBA assistant checks prices every 15 minutes for six hours a day. Over 30 days that is 720 checks. The user asks for point spreads alongside the moneyline. The number of checks stays the same.
 

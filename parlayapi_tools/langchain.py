@@ -34,7 +34,7 @@ except ImportError as _exc:  # pragma: no cover
             "parlayapi_tools.langchain needs LangChain. Install it with:\n"
             "    pip install 'parlayapi-agent-tools[langchain] @ "
             "https://github.com/JacobiusMakes/parlayapi-agent-tools/releases/download/"
-            "v0.1.2/parlayapi_agent_tools-0.1.2-py3-none-any.whl'\n"
+            "v0.1.3/parlayapi_agent_tools-0.1.3-py3-none-any.whl'\n"
             "or\n"
             "    pip install langchain-core\n"
             "The rest of parlayapi_tools works without it."
