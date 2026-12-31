@@ -111,8 +111,8 @@ def _error_result(exc: ParlayAPIError) -> dict[str, Any]:
 
 
 _EMPTY_BOARD = (
-    "No events came back. The sport may be between seasons or have no games listed "
-    "now. This is not an error."
+    "No events could be parsed. The sport may be between seasons. Check the original "
+    "response for missing or malformed rows before concluding there were no games."
 )
 
 
@@ -170,7 +170,6 @@ def _h_get_odds(
         date=date,
         include_live=include_live,
     )
-    first_market = markets.split(",")[0].strip() or "h2h"
     result: dict[str, Any] = {
         "ok": True,
         "sport_key": sport_key,
@@ -180,7 +179,15 @@ def _h_get_odds(
     if not events:
         result["empty_board"] = _EMPTY_BOARD
     if as_text:
-        result["summary"] = format_events_for_llm(events, first_market)
+        keys = list(dict.fromkeys(m.strip() for m in markets.split(",") if m.strip())) or ["h2h"]
+        if not events:
+            result["summary"] = _EMPTY_BOARD
+        elif len(keys) == 1:
+            result["summary"] = format_events_for_llm(events, keys[0])
+        else:
+            result["summary"] = "\n\n".join(
+                f"{key}:\n{format_events_for_llm(events, key)}" for key in keys
+            )
     else:
         result["events"] = [dict(e.raw) for e in events]
     return result
@@ -248,7 +255,9 @@ def _h_demo_odds(
     if not demo.events:
         result["empty_board"] = _EMPTY_BOARD
     if as_text:
-        result["summary"] = format_events_for_llm(demo.events, "h2h")
+        result["summary"] = (
+            format_events_for_llm(demo.events, "h2h") if demo.events else _EMPTY_BOARD
+        )
     else:
         result["events"] = [dict(e.raw) for e in demo.events]
     return result

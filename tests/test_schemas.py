@@ -5,6 +5,7 @@ from __future__ import annotations
 import inspect
 import json
 import re
+from unittest.mock import Mock
 
 import pytest
 
@@ -183,3 +184,56 @@ class TestDispatch:
         )
         assert result["ok"] is False
         assert result["signup_url"] == "https://parlay-api.com/signup"
+
+
+@pytest.mark.parametrize(
+    "markets",
+    ["h2h,spreads", "spreads,h2h", "totals,spreads,h2h", "spreads", "h2h"],
+)
+def test_odds_summary_uses_one_request_and_keeps_market_order(monkeypatch, markets):
+    quotes = [
+        {"key": "h2h", "outcomes": [{"name": "North", "price": -135}]},
+        {
+            "key": "spreads",
+            "last_update": "2026-12-01T09:15:00Z",
+            "outcomes": [{"name": "North", "price": -110, "point": -2.5}],
+        },
+    ]
+    board = [
+        {
+            "away_team": "South",
+            "home_team": "North",
+            "bookmakers": [{"key": "mock", "markets": quotes}],
+        }
+    ]
+    client = ParlayAPIClient(api_key="offline")
+    request = Mock(return_value=board)
+    monkeypatch.setattr(client, "_request", request)
+    result = dispatch(
+        "parlayapi_get_odds", {"sport_key": "basketball_nba", "markets": markets}, client=client
+    )
+    request.assert_called_once()
+    assert request.call_args.args[1]["markets"] == markets
+    assert result["events_returned"] == 1
+    sections = {
+        "h2h": "South at North\n  mock: North -135 (market update: unavailable)",
+        "spreads": "South at North\n  mock: North -110 @-2.5 (market update: 2026-12-01T09:15:00Z)",
+        "totals": "South at North\n  no totals prices returned",
+    }
+    if "," in markets:
+        expected = "\n\n".join(f"{key}:\n{sections[key]}" for key in markets.split(","))
+    else:
+        expected = sections[markets]
+    assert result["summary"] == expected
+
+
+@pytest.mark.parametrize("name", ["parlayapi_get_odds", "parlayapi_demo_odds"])
+def test_unparseable_rows_do_not_imply_no_games(monkeypatch, name):
+    client = ParlayAPIClient(api_key="offline")
+    fake = Mock(return_value={"sport_key": "basketball_nba", "events": [None]})
+    monkeypatch.setattr(client, "_request", fake)
+    result = dispatch(name, {"sport_key": "basketball_nba"}, client=client)
+    fake.assert_called_once()
+    assert "No events could be parsed" in result["summary"]
+    assert "response" in result["empty_board"]
+    assert "not an error" not in result["empty_board"]

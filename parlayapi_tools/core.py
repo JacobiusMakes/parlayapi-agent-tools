@@ -45,7 +45,7 @@ __all__ = [
 ]
 
 #: Kept in step with pyproject.toml by tests/test_packaging.py.
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 DEFAULT_BASE_URL = "https://parlay-api.com"
 
