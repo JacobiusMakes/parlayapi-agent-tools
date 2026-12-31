@@ -1,4 +1,4 @@
-"""Run the README Code node against actual tool output without contacting an API."""
+"""Run the watchlist Code node against actual tool output without contacting an API."""
 
 import json
 
@@ -22,10 +22,15 @@ def test_watchlist(monkeypatch):
     _, report = run(GetPlayerPropsTool, **args)
     assert len(calls) == 1
     assert calls[0][1] == {"markets": "player_points", "regions": "us", "oddsFormat": "american"}
-    example = (ROOT / "README.md").read_text().split("```python\n")[1].split("```")[0]
+    guide = (ROOT.parent / "examples" / "dify-watchlist.md").read_text()
+    example, demo = [part.split("```")[0] for part in guide.split("```python\n")[1:]]
     namespace = {}
     exec(example, namespace)
+    exec(demo, namespace)
     summarize = namespace["main"]
+    assert summarize([{"ok": True, "prices": namespace["rows"]}], "Alex Lee") == {
+        "summary": "Alex Lee: 2 priced rows"
+    }
     names = " evan mobley, AJ Dybantsa, Evan, Missing, Other "
     for data in (report, [report]):
         result = summarize(data, names)["summary"].splitlines()

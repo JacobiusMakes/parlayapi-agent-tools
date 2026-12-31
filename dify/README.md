@@ -36,44 +36,6 @@ Good to know:
 - Not every source has every game or market, and prices change. Check the source before relying on one.
 - Use `bookmakers` to name sources, for example `draftkings,fanduel`. The keys are listed at https://parlay-api.com/v1/bookmakers.
 
-## Check five players with one request
-
-For an NBA points watchlist, run **List games** with `basketball_nba`. Check both teams and the UTC start before copying the game ID. Run **Get player props** once for that ID with `markets=player_points`, `regions=us` and **Player** blank.
-
-The Player filter runs after the request. Putting the tool inside a five-player loop can spend five credits even if some names have no match. Instead, pass its JSON output to a Python Code node as `payload`. Set a second input `watchlist` to comma-separated full names from the response. Declare `summary` as a String output.
-
-```python
-def main(payload, watchlist: str) -> dict:
-    if isinstance(payload, list) and len(payload) == 1:
-        payload = payload[0]
-    if not isinstance(payload, dict) or payload.get("ok") is not True:
-        return {"summary": "Check the tool response before trying again."}
-    rows = payload.get("prices")
-    if not isinstance(rows, list):
-        return {"summary": "Check the JSON input. Expected a prices list."}
-    names = {n.strip().casefold(): n.strip() for n in watchlist.split(",") if n.strip()}
-    counts = dict.fromkeys(names, 0)
-    for row in rows:
-        if not isinstance(row, dict) or row.get("market") != "player_points":
-            continue
-        name = str(row.get("player") or "").strip().casefold()
-        if name in counts and row.get("price") is not None:
-            counts[name] += 1
-    lines = [f"{names[n]}: {counts[n]} priced rows" for n in names]
-    return {"summary": "\n".join(lines) or "Enter at least one full name."}
-```
-
-A player with Over and Under at three sources can have six rows. Alternate lines can add more. Zero means no matching priced row in this response. Before comparing payouts, match the game, player, market, side, line and settlement rules. Check each row's update time.
-
-### Size the schedule by game
-
-For a personal project running three hours on 20 days, allow one credit per billed check of one game, one market and one region.
-
-- Every five minutes totals 720 credits. [Free includes 1,000 per month](https://parlay-api.com/signup?utm_source=dify&utm_medium=marketplace&utm_campaign=dify_props_window&utm_content=free).
-- Every minute totals 3,600 credits. [Starter includes 20,000 for $5 per month](https://parlay-api.com/signup?tier=starter&utm_source=dify&utm_medium=marketplace&utm_campaign=dify_props_window&utm_content=starter).
-
-Count other games, markets, regions, billed retries and other tools separately. Dify and model usage are separate. Existing account holders can [review usage](https://parlay-api.com/dashboard) before [changing plans](https://parlay-api.com/dashboard/billing).
-
 ## Connection
 
 The plugin needs outgoing HTTPS to one host, `parlay-api.com`. Your key is sent in a request header, never in an address. It needs no inbound port and no storage.

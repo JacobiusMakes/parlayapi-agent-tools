@@ -41,8 +41,8 @@ parameters:
     label:
       en_US: "Player"
     human_description:
-      en_US: "Optional name filter applied after fetching the game. For multiple players leave blank and filter the returned prices once."
-    llm_description: "Optional substring filter applied locally after the request. For multiple players in one game with the same markets, regions and sources, omit player and filter prices locally. Each repeat can cost credits."
+      en_US: "Only this player. Part of the name is enough."
+    llm_description: "Optional. Part of a player name."
     form: llm
   - name: regions
     type: string
