@@ -45,7 +45,7 @@ __all__ = [
 ]
 
 #: Kept in step with pyproject.toml by tests/test_packaging.py.
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 DEFAULT_BASE_URL = "https://parlay-api.com"
 
@@ -614,7 +614,9 @@ class ParlayAPIClient:
     ) -> list[Event]:
         """GET /v1/sports/{sport_key}/odds. Key required.
 
-        Credits: markets count multiplied by regions count.
+        Budget one credit per billable market per region. Named bookmakers
+        override regions for filtering and billing. Count each group of up
+        to 10 accepted book keys as one region.
         """
         payload = self.get_odds_raw(
             sport_key,

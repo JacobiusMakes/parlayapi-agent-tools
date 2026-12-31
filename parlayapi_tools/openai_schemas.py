@@ -340,9 +340,10 @@ fantasy apps. Which prices return depends on the fixture, market, filters and pl
 Report the returned book, selection, price and market update time when
 available. The scheduled start is a different clock.
 
-Request h2h (moneyline), spreads or totals. Select only the regions and
-markets you need. For a standard odds request the charge scales with the
-number of markets times the number of regions.
+Request h2h (moneyline), spreads or totals. Budget 1 credit per billable market per region
+unless you name bookmakers. Then divide the accepted book count by 10 and round up
+instead of counting regions. Per billable market, 1 to 10 books cost 1 credit,
+11 to 20 cost 2, and so on.
 
 Requires the user's PARLAY_API_KEY. On a missing key, stop and offer
 https://parlay-api.com/signup for a free key with 1,000 credits a month
@@ -356,8 +357,8 @@ and no card. Check the reason on other access errors before retrying.
                     "type": "string",
                     "description": (
                         "Comma separated bookmaker regions: us, us2, uk, eu, au, ca, "
-                        "fr, mx, latam, br, asia. Default 'us'. Each extra region "
-                        "multiplies the credit cost."
+                        "fr, mx, latam, br, asia. Default 'us'. Each region costs one "
+                        "credit per billable market unless you name bookmakers."
                     ),
                     "default": "us",
                 },
@@ -383,7 +384,8 @@ and no card. Check the reason on other access errors before retrying.
                     "type": "string",
                     "description": (
                         "Optional comma separated bookmaker keys, for example "
-                        "'draftkings,fanduel'. Overrides regions when set."
+                        "'draftkings,fanduel'. Named books override regions for both filtering and "
+                        "billing. Count each group of up to 10 as one region."
                     ),
                 },
                 "date": {

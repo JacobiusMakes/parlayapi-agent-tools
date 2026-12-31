@@ -66,8 +66,8 @@ class GetOddsArgs(BaseModel):
         default="us",
         description=(
             "Comma separated bookmaker regions: us, us2, uk, eu, au, ca, fr, mx, "
-            "latam, br, asia. Coverage varies by fixture. Each extra region "
-            "multiplies the credit cost."
+            "latam, br, asia. Coverage varies by fixture. Each region costs one "
+            "credit per billable market unless you name bookmakers."
         ),
     )
     markets: str = Field(
@@ -86,7 +86,8 @@ class GetOddsArgs(BaseModel):
         default=None,
         description=(
             "Optional comma separated book keys such as 'draftkings,fanduel'. "
-            "Overrides regions when set."
+            "Named books override regions for both filtering and billing. "
+            "Count each group of up to 10 as one region."
         ),
     )
     date: str | None = Field(
